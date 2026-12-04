@@ -1,0 +1,15 @@
+{
+ "list_rows": 6230,
+ "header_lines_removed": 15454,
+ "drop_image_only_or_empty": 269,
+ "parsed": 5961,
+ "dup_near": 5,
+ "kept_docs": 5956,
+ "chunks": 67410,
+ "total_chars": 19195297,
+ "chunk_len_p50": 305,
+ "chunk_len_p95": 360,
+ "year_min": 1969,
+ "year_max": 2026,
+ "seconds": 303.0
+}

@@ -1,0 +1,32 @@
+body { background: var(--md-sys-color-surface-container); }
+.login {
+  min-height: 100%; display: grid; grid-template-columns: minmax(0, 520px) 400px; gap: 64px; align-items: center;
+  justify-content: center; padding: 48px 32px;
+}
+.intro h1 { margin: 24px 0 12px; color: var(--md-sys-color-on-surface); }
+.intro ul { margin: 24px 0 0; padding: 0; list-style: none; display: grid; gap: 12px; color: var(--md-sys-color-on-surface-variant); }
+.intro li { padding-left: 16px; border-left: 3px solid var(--md-sys-color-primary-container); }
+.intro li b { color: var(--md-sys-color-on-surface); font-weight: 500; }
+.mark { width: 56px; height: 56px; }
+.mark-bg { fill: var(--md-sys-color-primary); }
+.mark-line { stroke: var(--md-sys-color-on-primary); stroke-width: 2.6; stroke-linecap: round; fill: none; }
+.mark-dot { fill: var(--md-sys-color-on-primary); }
+#login-form { padding: 32px 28px; display: grid; gap: 20px; border-radius: var(--md-sys-shape-corner-extra-large); }
+#login-form h2 { margin-bottom: -12px; }
+#login-form .btn { height: 48px; margin-top: 4px; }
+.field > input::placeholder { color: transparent; }
+@media (max-width: 960px) { .login { grid-template-columns: minmax(0, 480px); gap: 32px; } }
+.intro h1 { margin-bottom: 4px; }
+.full-name { margin-bottom: 12px; }
+/* v7 */
+.login { grid-template-columns: minmax(0, 480px) 360px; gap: 48px; }
+.intro h1 { margin: 16px 0 4px; font-size: 1.5rem; line-height: 2rem; }
+.full-name { margin-bottom: 16px; font-size: 0.9375rem; }
+.mark { width: 40px; height: 40px; }
+.login-stats { display: grid; grid-template-columns: repeat(4, auto); justify-content: start; gap: 0 24px; margin: 0 0 12px; padding: 12px 0;
+  border-top: 1px solid var(--md-sys-color-outline-variant); border-bottom: 1px solid var(--md-sys-color-outline-variant); }
+.login-stats dt { font-size: 0.75rem; color: var(--md-sys-color-on-surface-variant); }
+.login-stats dd { margin: 2px 0 0; font-size: 1.125rem; font-weight: 500; color: var(--md-sys-color-on-surface); }
+#login-form { padding: 24px; gap: 16px; border-radius: 8px; }
+#login-form h2 { margin-bottom: -8px; font-size: 1.125rem; }
+#login-form .btn { height: 40px; }

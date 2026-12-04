@@ -1,0 +1,11 @@
+{
+ "chunks": 67410,
+ "vocab": 101106,
+ "bm25_nnz": 7038855,
+ "bm25_build_s": 104.9,
+ "embed_model": "BAAI/bge-small-zh-v1.5",
+ "embed_dim": 512,
+ "embed_s": 860.2,
+ "embed_bytes": 138055680,
+ "embed_chunks_per_s": 78.4
+}

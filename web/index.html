@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>政策文件数据图谱</title>
+<link rel="icon" href="/img/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/vendor/fonts.css">
+<link rel="stylesheet" href="/css/tokens.css">
+<link rel="stylesheet" href="/css/base.css">
+<link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+<div class="app">
+  <nav class="rail" aria-label="主导航">
+    <a class="rail-mark" href="#/ask" aria-label="回到问答首页">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" class="mark-bg"/>
+        <path d="M15 31 24 15l9 16M15 31h18" class="mark-line"/>
+        <circle cx="24" cy="15" r="4.2" class="mark-dot"/><circle cx="15" cy="31" r="4.2" class="mark-dot"/><circle cx="33" cy="31" r="4.2" class="mark-dot"/></svg>
+    </a>
+    <div class="rail-items" id="rail-items"></div>
+    <button class="rail-item sl" id="logout" type="button" title="退出登录">
+      <span class="rail-ind"><svg class="i" viewBox="0 0 24 24"><path d="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.58L17 17l5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z"/></svg></span>
+      <span class="label-medium">退出</span>
+    </button>
+  </nav>
+  <div class="main">
+    <header class="topbar">
+      <div class="topbar-title">
+        <span class="label-large brand">政策文件数据图谱</span>
+        <span class="title-large" id="page-title">问答</span>
+        <span class="body-medium on-variant" id="page-sub"></span>
+      </div>
+      <a class="status-chip sl" id="model-status" href="#/settings"></a>
+    </header>
+    <main id="view" class="view" tabindex="-1"></main>
+  </div>
+</div>
+<div class="scrim" id="sheet-scrim" hidden></div>
+<aside class="sheet" id="sheet" aria-hidden="true" role="dialog" aria-modal="false">
+  <header class="sheet-head">
+    <h2 class="title-large" id="sheet-title"></h2>
+    <button class="icon-btn sl" id="sheet-close" type="button" aria-label="关闭"><svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button>
+  </header>
+  <div class="sheet-body" id="sheet-body"></div>
+</aside>
+<div class="snackbar" id="snack" role="status" aria-live="polite"></div>
+
+<script src="/vendor/echarts.min.js"></script>
+<script src="/vendor/graph.bundle.js"></script>
+<script src="/js/common.js"></script>
+<script src="/js/graphview.js"></script>
+<script src="/js/ask.js"></script>
+<script src="/js/docs.js"></script>
+<script src="/js/graph.js"></script>
+<script src="/js/eval.js"></script>
+<script src="/js/settings.js"></script>
+<script src="/js/monitor.js"></script>
+<script src="/js/app.js"></script>
+</body>
+</html>

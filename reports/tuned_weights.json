@@ -1,0 +1,42 @@
+{
+ "gate": {
+  "strong": 2.0,
+  "title": 0.5,
+  "weak": 0.25,
+  "pin": true
+ },
+ "tuned_on": "dev",
+ "vector": "remote",
+ "dev_metrics": {
+  "hit@1": 0.75,
+  "hit@3": 0.9773,
+  "hit@5": 1.0,
+  "hit@10": 1.0,
+  "mrr@10": 0.8693,
+  "n": 44
+ },
+ "grid": {
+  "strong": [
+   1.0,
+   2.0,
+   3.0,
+   4.0,
+   6.0
+  ],
+  "title": [
+   0.5,
+   1.0,
+   2.0
+  ],
+  "weak": [
+   0.25,
+   0.5,
+   1.0
+  ],
+  "pin": [
+   true,
+   false
+  ]
+ },
+ "objective": "dev MRR@10，平分看 Hit@1，再平分取权重和最小"
+}

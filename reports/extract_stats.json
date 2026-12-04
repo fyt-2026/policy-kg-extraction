@@ -1,0 +1,47 @@
+{
+ "docs": 5956,
+ "relations": 44943,
+ "by_relation": {
+  "涉及主题": 9126,
+  "引用": 6364,
+  "发布": 6229,
+  "属于分类": 5956,
+  "负责": 4337,
+  "涉及地区": 4109,
+  "主送": 2319,
+  "依据": 2082,
+  "答复": 1426,
+  "牵头": 1289,
+  "修订": 679,
+  "批准": 516,
+  "转发": 321,
+  "废止": 190
+ },
+ "by_method": {
+  "metadata": 12185,
+  "dict:topic(title|body>=3)": 9126,
+  "rule:title-ref->external": 8434,
+  "rule:duty-paren": 5626,
+  "rule:recipients": 3633,
+  "dict:region(title|body>=3)": 2737,
+  "rule:title-ref->corpus": 2114,
+  "rule:wenhao-ref->external": 558,
+  "rule:title": 321,
+  "rule:wenhao-ref->corpus": 86,
+  "rule:province+city": 58,
+  "rule:history->corpus": 39,
+  "rule:history->external": 26
+ },
+ "entity_mentions": {
+  "org": 13181,
+  "date": 6360,
+  "topic": 9126,
+  "docref": 11257,
+  "region": 4109
+ },
+ "doc_to_doc_in_corpus": 2239,
+ "doc_relations": 11257,
+ "doc_to_external": 9018,
+ "cities_harvested": 305,
+ "seconds": 18.6
+}

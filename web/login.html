@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>登录 · 政策文件数据图谱</title>
+<link rel="icon" href="/img/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/vendor/fonts.css">
+<link rel="stylesheet" href="/css/tokens.css">
+<link rel="stylesheet" href="/css/base.css">
+<link rel="stylesheet" href="/css/login.css">
+</head>
+<body>
+<main class="login">
+  <section class="intro">
+    <svg class="mark" viewBox="0 0 48 48" aria-hidden="true">
+      <rect width="48" height="48" rx="12" class="mark-bg"/>
+      <path d="M15 31 24 15l9 16M15 31h18" class="mark-line"/>
+      <circle cx="24" cy="15" r="4.2" class="mark-dot"/><circle cx="15" cy="31" r="4.2" class="mark-dot"/><circle cx="33" cy="31" r="4.2" class="mark-dot"/>
+    </svg>
+    <h1 class="headline-medium">政策文件数据图谱</h1>
+    <p class="title-medium on-variant full-name">非结构化政策文本抽取与知识图谱构建</p>
+    <dl class="login-stats num">
+      <div><dt>文件</dt><dd>5,956</dd></div><div><dt>年份</dt><dd>1969–2026</dd></div>
+      <div><dt>关系</dt><dd>45,001</dd></div><div><dt>抽取准确率</dt><dd>93.9%</dd></div>
+    </dl>
+    <p class="body-small on-variant">来源 · 中国政府网 国务院政策文件库</p>
+  </section>
+  <form class="card card-elevated" id="login-form" novalidate>
+    <h2 class="title-large">登录</h2>
+    <p class="body-small on-variant">演示站 · 账号由作者提供</p>
+    <label class="field" style="--field-bg: var(--md-sys-color-surface-container-low)">
+      <input id="u" name="username" autocomplete="username" required maxlength="64" placeholder=" ">
+      <label for="u">用户名</label>
+    </label>
+    <label class="field" style="--field-bg: var(--md-sys-color-surface-container-low)">
+      <input id="p" name="password" type="password" autocomplete="current-password" required maxlength="128" placeholder=" ">
+      <label for="p">密码</label>
+      <span class="supporting" id="err" role="alert"></span>
+    </label>
+    <button class="btn btn-filled sl" id="submit" type="submit">登录</button>
+  </form>
+</main>
+<script src="/js/login.js"></script>
+</body>
+</html>

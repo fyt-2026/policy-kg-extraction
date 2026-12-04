@@ -1,0 +1,20 @@
+# Python 3.12 (Windows) 上实际安装并跑通的版本
+# torch 用 CPU 版：pip install torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu
+torch==2.15.0
+numpy==2.5.5
+scipy==1.18.1
+networkx==3.7
+sentence-transformers==6.3.0
+transformers==5.24.1
+fastapi==0.165.0
+uvicorn==0.55.0
+httpx==0.29.0
+requests==2.34.2
+jieba==0.42.1
+beautifulsoup4==4.15.0
+pytest==9.2.0
+# 仅截图自测需要（调用本机已装的 Edge，不另装浏览器）
+playwright==1.65.2
+# v2：近似向量索引（HNSW）、运行监控的进程资源
+faiss-cpu==1.16.0
+psutil==7.2.2

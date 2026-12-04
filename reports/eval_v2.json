@@ -1,0 +1,1717 @@
+{
+ "retrieval": {
+  "vector_used_for_hybrid": "百炼 text-embedding-v4",
+  "modes": {
+   "bm25": {
+    "dev": {
+     "hit@1": 0.5,
+     "hit@3": 0.7273,
+     "hit@5": 0.75,
+     "hit@10": 0.75,
+     "mrr@10": 0.6193,
+     "n": 44
+    },
+    "test": {
+     "hit@1": 0.6136,
+     "hit@3": 0.7273,
+     "hit@5": 0.7955,
+     "hit@10": 0.7955,
+     "mrr@10": 0.6814,
+     "n": 44
+    }
+   },
+   "vector_local": {
+    "dev": {
+     "hit@1": 0.4773,
+     "hit@3": 0.7045,
+     "hit@5": 0.7273,
+     "hit@10": 0.7273,
+     "mrr@10": 0.5814,
+     "n": 44
+    },
+    "test": {
+     "hit@1": 0.4091,
+     "hit@3": 0.5455,
+     "hit@5": 0.6136,
+     "hit@10": 0.6591,
+     "mrr@10": 0.4987,
+     "n": 44
+    }
+   },
+   "vector_remote": {
+    "dev": {
+     "hit@1": 0.5455,
+     "hit@3": 0.6818,
+     "hit@5": 0.7273,
+     "hit@10": 0.7955,
+     "mrr@10": 0.6249,
+     "n": 44
+    },
+    "test": {
+     "hit@1": 0.5455,
+     "hit@3": 0.6364,
+     "hit@5": 0.7045,
+     "hit@10": 0.7273,
+     "mrr@10": 0.6053,
+     "n": 44
+    }
+   },
+   "hybrid": {
+    "dev": {
+     "hit@1": 0.5227,
+     "hit@3": 0.7273,
+     "hit@5": 0.7727,
+     "hit@10": 0.7727,
+     "mrr@10": 0.6314,
+     "n": 44
+    },
+    "test": {
+     "hit@1": 0.5682,
+     "hit@3": 0.7045,
+     "hit@5": 0.7273,
+     "hit@10": 0.7273,
+     "mrr@10": 0.6345,
+     "n": 44
+    }
+   },
+   "hybrid_graph_equal": {
+    "dev": {
+     "hit@1": 0.5455,
+     "hit@3": 0.7955,
+     "hit@5": 0.8409,
+     "hit@10": 0.9545,
+     "mrr@10": 0.687,
+     "n": 44
+    },
+    "test": {
+     "hit@1": 0.6136,
+     "hit@3": 0.8182,
+     "hit@5": 0.8636,
+     "hit@10": 0.9545,
+     "mrr@10": 0.7236,
+     "n": 44
+    }
+   },
+   "hybrid_graph": {
+    "dev": {
+     "hit@1": 0.75,
+     "hit@3": 0.9773,
+     "hit@5": 1.0,
+     "hit@10": 1.0,
+     "mrr@10": 0.8693,
+     "n": 44
+    },
+    "test": {
+     "hit@1": 0.7955,
+     "hit@3": 1.0,
+     "hit@5": 1.0,
+     "hit@10": 1.0,
+     "mrr@10": 0.8864,
+     "n": 44
+    }
+   },
+   "hybrid_graph_rerank": {
+    "dev": {
+     "hit@1": 0.8409,
+     "hit@3": 1.0,
+     "hit@5": 1.0,
+     "hit@10": 1.0,
+     "mrr@10": 0.9091,
+     "n": 44
+    },
+    "test": {
+     "hit@1": 0.8182,
+     "hit@3": 0.9773,
+     "hit@5": 1.0,
+     "hit@10": 1.0,
+     "mrr@10": 0.892,
+     "n": 44
+    }
+   },
+   "hybrid_graph_rerank_nopin": {
+    "dev": {
+     "hit@1": 0.7955,
+     "hit@3": 1.0,
+     "hit@5": 1.0,
+     "hit@10": 1.0,
+     "mrr@10": 0.8864,
+     "n": 44
+    },
+    "test": {
+     "hit@1": 0.7955,
+     "hit@3": 0.9773,
+     "hit@5": 1.0,
+     "hit@10": 1.0,
+     "mrr@10": 0.8807,
+     "n": 44
+    }
+   },
+   "full": {
+    "test": {
+     "hit@1": 0.8182,
+     "hit@3": 0.9773,
+     "hit@5": 1.0,
+     "hit@10": 1.0,
+     "mrr@10": 0.892,
+     "n": 44
+    }
+   }
+  },
+  "labels": {
+   "bm25": "BM25 关键词",
+   "vector_local": "本机向量 bge-small-zh",
+   "vector_remote": "百炼向量 text-embedding-v4",
+   "hybrid": "关键词 + 向量",
+   "hybrid_graph_equal": "关键词 + 向量 + 图谱（三路等权）",
+   "hybrid_graph": "关键词 + 向量 + 图谱（按 dev 调好的权重）",
+   "hybrid_graph_rerank": "关键词 + 向量 + 图谱 + 重排（qwen3-rerank）",
+   "full": "完整流程：大模型改写问题 + 上一行（qwen4-max）",
+   "hybrid_graph_rerank_nopin": "再加重排，但不保留点名文件置顶（对照）"
+  },
+  "subsets_test": {
+   "manual": {
+    "bm25": {
+     "hit@1": 0.9167,
+     "hit@3": 1.0,
+     "hit@5": 1.0,
+     "hit@10": 1.0,
+     "mrr@10": 0.9583,
+     "n": 24
+    },
+    "vector_local": {
+     "hit@1": 0.75,
+     "hit@3": 0.9167,
+     "hit@5": 0.9583,
+     "hit@10": 0.9583,
+     "mrr@10": 0.8438,
+     "n": 24
+    },
+    "vector_remote": {
+     "hit@1": 0.9167,
+     "hit@3": 1.0,
+     "hit@5": 1.0,
+     "hit@10": 1.0,
+     "mrr@10": 0.9583,
+     "n": 24
+    },
+    "hybrid": {
+     "hit@1": 0.9583,
+     "hit@3": 1.0,
+     "hit@5": 1.0,
+     "hit@10": 1.0,
+     "mrr@10": 0.9792,
+     "n": 24
+    },
+    "hybrid_graph_equal": {
+     "hit@1": 0.9583,
+     "hit@3": 1.0,
+     "hit@5": 1.0,
+     "hit@10": 1.0,
+     "mrr@10": 0.9792,
+     "n": 24
+    },
+    "hybrid_graph": {
+     "hit@1": 0.9583,
+     "hit@3": 1.0,
+     "hit@5": 1.0,
+     "hit@10": 1.0,
+     "mrr@10": 0.9792,
+     "n": 24
+    },
+    "hybrid_graph_rerank": {
+     "hit@1": 0.9583,
+     "hit@3": 1.0,
+     "hit@5": 1.0,
+     "hit@10": 1.0,
+     "mrr@10": 0.9792,
+     "n": 24
+    },
+    "hybrid_graph_rerank_nopin": {
+     "hit@1": 0.9583,
+     "hit@3": 1.0,
+     "hit@5": 1.0,
+     "hit@10": 1.0,
+     "mrr@10": 0.9792,
+     "n": 24
+    },
+    "full": {
+     "hit@1": 0.9583,
+     "hit@3": 1.0,
+     "hit@5": 1.0,
+     "hit@10": 1.0,
+     "mrr@10": 0.9792,
+     "n": 24
+    }
+   },
+   "wenhao": {
+    "bm25": {
+     "hit@1": 0.1,
+     "hit@3": 0.1,
+     "hit@5": 0.1,
+     "hit@10": 0.1,
+     "mrr@10": 0.1,
+     "n": 10
+    },
+    "vector_local": {
+     "hit@1": 0.0,
+     "hit@3": 0.0,
+     "hit@5": 0.0,
+     "hit@10": 0.0,
+     "mrr@10": 0.0,
+     "n": 10
+    },
+    "vector_remote": {
+     "hit@1": 0.0,
+     "hit@3": 0.0,
+     "hit@5": 0.0,
+     "hit@10": 0.0,
+     "mrr@10": 0.0,
+     "n": 10
+    },
+    "hybrid": {
+     "hit@1": 0.0,
+     "hit@3": 0.0,
+     "hit@5": 0.0,
+     "hit@10": 0.0,
+     "mrr@10": 0.0,
+     "n": 10
+    },
+    "hybrid_graph_equal": {
+     "hit@1": 0.1,
+     "hit@3": 0.3,
+     "hit@5": 0.4,
+     "hit@10": 0.8,
+     "mrr@10": 0.2421,
+     "n": 10
+    },
+    "hybrid_graph": {
+     "hit@1": 1.0,
+     "hit@3": 1.0,
+     "hit@5": 1.0,
+     "hit@10": 1.0,
+     "mrr@10": 1.0,
+     "n": 10
+    },
+    "hybrid_graph_rerank": {
+     "hit@1": 1.0,
+     "hit@3": 1.0,
+     "hit@5": 1.0,
+     "hit@10": 1.0,
+     "mrr@10": 1.0,
+     "n": 10
+    },
+    "hybrid_graph_rerank_nopin": {
+     "hit@1": 0.9,
+     "hit@3": 1.0,
+     "hit@5": 1.0,
+     "hit@10": 1.0,
+     "mrr@10": 0.95,
+     "n": 10
+    },
+    "full": {
+     "hit@1": 1.0,
+     "hit@3": 1.0,
+     "hit@5": 1.0,
+     "hit@10": 1.0,
+     "mrr@10": 1.0,
+     "n": 10
+    }
+   },
+   "relation": {
+    "bm25": {
+     "hit@1": 0.4,
+     "hit@3": 0.7,
+     "hit@5": 1.0,
+     "hit@10": 1.0,
+     "mrr@10": 0.5983,
+     "n": 10
+    },
+    "vector_local": {
+     "hit@1": 0.0,
+     "hit@3": 0.2,
+     "hit@5": 0.4,
+     "hit@10": 0.6,
+     "mrr@10": 0.1693,
+     "n": 10
+    },
+    "vector_remote": {
+     "hit@1": 0.2,
+     "hit@3": 0.4,
+     "hit@5": 0.7,
+     "hit@10": 0.8,
+     "mrr@10": 0.3633,
+     "n": 10
+    },
+    "hybrid": {
+     "hit@1": 0.2,
+     "hit@3": 0.7,
+     "hit@5": 0.8,
+     "hit@10": 0.8,
+     "mrr@10": 0.4417,
+     "n": 10
+    },
+    "hybrid_graph_equal": {
+     "hit@1": 0.3,
+     "hit@3": 0.9,
+     "hit@5": 1.0,
+     "hit@10": 1.0,
+     "mrr@10": 0.5917,
+     "n": 10
+    },
+    "hybrid_graph": {
+     "hit@1": 0.2,
+     "hit@3": 1.0,
+     "hit@5": 1.0,
+     "hit@10": 1.0,
+     "mrr@10": 0.55,
+     "n": 10
+    },
+    "hybrid_graph_rerank": {
+     "hit@1": 0.3,
+     "hit@3": 0.9,
+     "hit@5": 1.0,
+     "hit@10": 1.0,
+     "mrr@10": 0.575,
+     "n": 10
+    },
+    "hybrid_graph_rerank_nopin": {
+     "hit@1": 0.3,
+     "hit@3": 0.9,
+     "hit@5": 1.0,
+     "hit@10": 1.0,
+     "mrr@10": 0.575,
+     "n": 10
+    },
+    "full": {
+     "hit@1": 0.3,
+     "hit@3": 0.9,
+     "hit@5": 1.0,
+     "hit@10": 1.0,
+     "mrr@10": 0.575,
+     "n": 10
+    }
+   }
+  },
+  "latency_ms_test": {
+   "bm25": {
+    "p50": 1.8,
+    "p95": 3.4,
+    "n": 44
+   },
+   "vector_local": {
+    "p50": 2.5,
+    "p95": 2.9,
+    "n": 44
+   },
+   "vector_remote": {
+    "p50": 4.3,
+    "p95": 5.1,
+    "n": 44
+   },
+   "hybrid": {
+    "p50": 8.0,
+    "p95": 9.8,
+    "n": 44
+   },
+   "hybrid_graph_equal": {
+    "p50": 11.3,
+    "p95": 28.9,
+    "n": 44
+   },
+   "hybrid_graph": {
+    "p50": 11.6,
+    "p95": 25.2,
+    "n": 44
+   },
+   "understand_call": {
+    "p50": 1956.8,
+    "p95": 2436.5,
+    "n": 44
+   }
+  },
+  "tuned_gate": {
+   "strong": 2.0,
+   "title": 0.5,
+   "weak": 0.25,
+   "pin": true
+  },
+  "equal_gate": {
+   "strong": 1.0,
+   "title": 1.0,
+   "weak": 1.0,
+   "pin": false
+  },
+  "pending": [],
+  "n_dev": 44,
+  "n_test": 44,
+  "grid_size": 90
+ },
+ "per_question_retrieval": {
+  "B01": {
+   "bm25": 4,
+   "vector_local": 4,
+   "vector_remote": 4,
+   "hybrid": 5,
+   "hybrid_graph_equal": 2,
+   "hybrid_graph": 2,
+   "hybrid_graph_rerank": 3,
+   "hybrid_graph_rerank_nopin": 3
+  },
+  "B02": {
+   "bm25": 2,
+   "vector_local": 3,
+   "vector_remote": 8,
+   "hybrid": 4,
+   "hybrid_graph_equal": 2,
+   "hybrid_graph": 2,
+   "hybrid_graph_rerank": 2,
+   "hybrid_graph_rerank_nopin": 2
+  },
+  "B03": {
+   "bm25": null,
+   "vector_local": null,
+   "vector_remote": 9,
+   "hybrid": null,
+   "hybrid_graph_equal": 3,
+   "hybrid_graph": 2,
+   "hybrid_graph_rerank": 3,
+   "hybrid_graph_rerank_nopin": 3
+  },
+  "B07": {
+   "bm25": 2,
+   "vector_local": 2,
+   "vector_remote": 3,
+   "hybrid": 2,
+   "hybrid_graph_equal": 2,
+   "hybrid_graph": 2,
+   "hybrid_graph_rerank": 2,
+   "hybrid_graph_rerank_nopin": 2
+  },
+  "B08": {
+   "bm25": 2,
+   "vector_local": 3,
+   "vector_remote": 2,
+   "hybrid": 2,
+   "hybrid_graph_equal": 2,
+   "hybrid_graph": 2,
+   "hybrid_graph_rerank": 2,
+   "hybrid_graph_rerank_nopin": 2
+  },
+  "M01": {
+   "bm25": 1,
+   "vector_local": 1,
+   "vector_remote": 1,
+   "hybrid": 1,
+   "hybrid_graph_equal": 1,
+   "hybrid_graph": 1,
+   "hybrid_graph_rerank": 1,
+   "hybrid_graph_rerank_nopin": 1
+  },
+  "M04": {
+   "bm25": 1,
+   "vector_local": 1,
+   "vector_remote": 1,
+   "hybrid": 1,
+   "hybrid_graph_equal": 1,
+   "hybrid_graph": 1,
+   "hybrid_graph_rerank": 1,
+   "hybrid_graph_rerank_nopin": 1
+  },
+  "M05": {
+   "bm25": 1,
+   "vector_local": 1,
+   "vector_remote": 1,
+   "hybrid": 1,
+   "hybrid_graph_equal": 1,
+   "hybrid_graph": 1,
+   "hybrid_graph_rerank": 1,
+   "hybrid_graph_rerank_nopin": 1
+  },
+  "M08": {
+   "bm25": 1,
+   "vector_local": 2,
+   "vector_remote": 1,
+   "hybrid": 1,
+   "hybrid_graph_equal": 1,
+   "hybrid_graph": 1,
+   "hybrid_graph_rerank": 1,
+   "hybrid_graph_rerank_nopin": 1
+  },
+  "M10": {
+   "bm25": 2,
+   "vector_local": 2,
+   "vector_remote": 2,
+   "hybrid": 2,
+   "hybrid_graph_equal": 2,
+   "hybrid_graph": 2,
+   "hybrid_graph_rerank": 2,
+   "hybrid_graph_rerank_nopin": 2
+  },
+  "M11": {
+   "bm25": null,
+   "vector_local": 2,
+   "vector_remote": 1,
+   "hybrid": 2,
+   "hybrid_graph_equal": 2,
+   "hybrid_graph": 2,
+   "hybrid_graph_rerank": 1,
+   "hybrid_graph_rerank_nopin": 1
+  },
+  "M12": {
+   "bm25": 1,
+   "vector_local": 1,
+   "vector_remote": 1,
+   "hybrid": 1,
+   "hybrid_graph_equal": 1,
+   "hybrid_graph": 1,
+   "hybrid_graph_rerank": 1,
+   "hybrid_graph_rerank_nopin": 1
+  },
+  "M13": {
+   "bm25": 1,
+   "vector_local": 1,
+   "vector_remote": 7,
+   "hybrid": 2,
+   "hybrid_graph_equal": 2,
+   "hybrid_graph": 2,
+   "hybrid_graph_rerank": 1,
+   "hybrid_graph_rerank_nopin": 1
+  },
+  "M16": {
+   "bm25": 1,
+   "vector_local": 1,
+   "vector_remote": 1,
+   "hybrid": 1,
+   "hybrid_graph_equal": 1,
+   "hybrid_graph": 1,
+   "hybrid_graph_rerank": 1,
+   "hybrid_graph_rerank_nopin": 1
+  },
+  "M17": {
+   "bm25": 2,
+   "vector_local": 1,
+   "vector_remote": 1,
+   "hybrid": 2,
+   "hybrid_graph_equal": 2,
+   "hybrid_graph": 2,
+   "hybrid_graph_rerank": 1,
+   "hybrid_graph_rerank_nopin": 1
+  },
+  "M18": {
+   "bm25": 1,
+   "vector_local": 1,
+   "vector_remote": 1,
+   "hybrid": 1,
+   "hybrid_graph_equal": 1,
+   "hybrid_graph": 1,
+   "hybrid_graph_rerank": 1,
+   "hybrid_graph_rerank_nopin": 1
+  },
+  "M21": {
+   "bm25": 1,
+   "vector_local": 1,
+   "vector_remote": 1,
+   "hybrid": 1,
+   "hybrid_graph_equal": 1,
+   "hybrid_graph": 1,
+   "hybrid_graph_rerank": 1,
+   "hybrid_graph_rerank_nopin": 1
+  },
+  "M22": {
+   "bm25": 1,
+   "vector_local": 1,
+   "vector_remote": 1,
+   "hybrid": 1,
+   "hybrid_graph_equal": 1,
+   "hybrid_graph": 1,
+   "hybrid_graph_rerank": 1,
+   "hybrid_graph_rerank_nopin": 1
+  },
+  "M23": {
+   "bm25": 1,
+   "vector_local": 1,
+   "vector_remote": 1,
+   "hybrid": 1,
+   "hybrid_graph_equal": 1,
+   "hybrid_graph": 1,
+   "hybrid_graph_rerank": 1,
+   "hybrid_graph_rerank_nopin": 1
+  },
+  "M24": {
+   "bm25": 2,
+   "vector_local": 1,
+   "vector_remote": 1,
+   "hybrid": 1,
+   "hybrid_graph_equal": 1,
+   "hybrid_graph": 1,
+   "hybrid_graph_rerank": 1,
+   "hybrid_graph_rerank_nopin": 1
+  },
+  "M25": {
+   "bm25": 1,
+   "vector_local": 1,
+   "vector_remote": 1,
+   "hybrid": 1,
+   "hybrid_graph_equal": 1,
+   "hybrid_graph": 1,
+   "hybrid_graph_rerank": 1,
+   "hybrid_graph_rerank_nopin": 1
+  },
+  "M27": {
+   "bm25": 1,
+   "vector_local": 1,
+   "vector_remote": 1,
+   "hybrid": 1,
+   "hybrid_graph_equal": 1,
+   "hybrid_graph": 1,
+   "hybrid_graph_rerank": 1,
+   "hybrid_graph_rerank_nopin": 1
+  },
+  "M29": {
+   "bm25": 1,
+   "vector_local": 1,
+   "vector_remote": 1,
+   "hybrid": 1,
+   "hybrid_graph_equal": 1,
+   "hybrid_graph": 1,
+   "hybrid_graph_rerank": 1,
+   "hybrid_graph_rerank_nopin": 1
+  },
+  "M30": {
+   "bm25": 1,
+   "vector_local": 1,
+   "vector_remote": 1,
+   "hybrid": 1,
+   "hybrid_graph_equal": 1,
+   "hybrid_graph": 1,
+   "hybrid_graph_rerank": 1,
+   "hybrid_graph_rerank_nopin": 1
+  },
+  "M34": {
+   "bm25": 1,
+   "vector_local": 1,
+   "vector_remote": 2,
+   "hybrid": 2,
+   "hybrid_graph_equal": 5,
+   "hybrid_graph": 4,
+   "hybrid_graph_rerank": 1,
+   "hybrid_graph_rerank_nopin": 1
+  },
+  "M42": {
+   "bm25": 1,
+   "vector_local": 1,
+   "vector_remote": 1,
+   "hybrid": 1,
+   "hybrid_graph_equal": 1,
+   "hybrid_graph": 1,
+   "hybrid_graph_rerank": 1,
+   "hybrid_graph_rerank_nopin": 1
+  },
+  "M44": {
+   "bm25": 2,
+   "vector_local": 2,
+   "vector_remote": 2,
+   "hybrid": 2,
+   "hybrid_graph_equal": 2,
+   "hybrid_graph": 2,
+   "hybrid_graph_rerank": 3,
+   "hybrid_graph_rerank_nopin": 3
+  },
+  "M46": {
+   "bm25": 1,
+   "vector_local": 1,
+   "vector_remote": 1,
+   "hybrid": 1,
+   "hybrid_graph_equal": 1,
+   "hybrid_graph": 1,
+   "hybrid_graph_rerank": 1,
+   "hybrid_graph_rerank_nopin": 1
+  },
+  "M47": {
+   "bm25": 1,
+   "vector_local": 3,
+   "vector_remote": 1,
+   "hybrid": 1,
+   "hybrid_graph_equal": 1,
+   "hybrid_graph": 1,
+   "hybrid_graph_rerank": 1,
+   "hybrid_graph_rerank_nopin": 1
+  },
+  "R02": {
+   "bm25": 1,
+   "vector_local": 1,
+   "vector_remote": 1,
+   "hybrid": 1,
+   "hybrid_graph_equal": 1,
+   "hybrid_graph": 1,
+   "hybrid_graph_rerank": 1,
+   "hybrid_graph_rerank_nopin": 1
+  },
+  "R03": {
+   "bm25": 2,
+   "vector_local": null,
+   "vector_remote": 5,
+   "hybrid": 3,
+   "hybrid_graph_equal": 1,
+   "hybrid_graph": 1,
+   "hybrid_graph_rerank": 1,
+   "hybrid_graph_rerank_nopin": 1
+  },
+  "R04": {
+   "bm25": 1,
+   "vector_local": null,
+   "vector_remote": 3,
+   "hybrid": 1,
+   "hybrid_graph_equal": 1,
+   "hybrid_graph": 1,
+   "hybrid_graph_rerank": 1,
+   "hybrid_graph_rerank_nopin": 1
+  },
+  "R05": {
+   "bm25": 2,
+   "vector_local": 2,
+   "vector_remote": 1,
+   "hybrid": 1,
+   "hybrid_graph_equal": 1,
+   "hybrid_graph": 1,
+   "hybrid_graph_rerank": 1,
+   "hybrid_graph_rerank_nopin": 1
+  },
+  "R09": {
+   "bm25": 1,
+   "vector_local": 1,
+   "vector_remote": 1,
+   "hybrid": 1,
+   "hybrid_graph_equal": 1,
+   "hybrid_graph": 1,
+   "hybrid_graph_rerank": 1,
+   "hybrid_graph_rerank_nopin": 1
+  },
+  "W01": {
+   "bm25": null,
+   "vector_local": null,
+   "vector_remote": null,
+   "hybrid": null,
+   "hybrid_graph_equal": 8,
+   "hybrid_graph": 1,
+   "hybrid_graph_rerank": 1,
+   "hybrid_graph_rerank_nopin": 1
+  },
+  "W04": {
+   "bm25": null,
+   "vector_local": null,
+   "vector_remote": null,
+   "hybrid": null,
+   "hybrid_graph_equal": 10,
+   "hybrid_graph": 1,
+   "hybrid_graph_rerank": 1,
+   "hybrid_graph_rerank_nopin": 1
+  },
+  "W05": {
+   "bm25": null,
+   "vector_local": null,
+   "vector_remote": null,
+   "hybrid": null,
+   "hybrid_graph_equal": 5,
+   "hybrid_graph": 1,
+   "hybrid_graph_rerank": 1,
+   "hybrid_graph_rerank_nopin": 1
+  },
+  "W06": {
+   "bm25": null,
+   "vector_local": null,
+   "vector_remote": null,
+   "hybrid": null,
+   "hybrid_graph_equal": 3,
+   "hybrid_graph": 1,
+   "hybrid_graph_rerank": 1,
+   "hybrid_graph_rerank_nopin": 1
+  },
+  "W07": {
+   "bm25": null,
+   "vector_local": null,
+   "vector_remote": null,
+   "hybrid": null,
+   "hybrid_graph_equal": null,
+   "hybrid_graph": 1,
+   "hybrid_graph_rerank": 1,
+   "hybrid_graph_rerank_nopin": 2
+  },
+  "W08": {
+   "bm25": 2,
+   "vector_local": 3,
+   "vector_remote": 1,
+   "hybrid": 1,
+   "hybrid_graph_equal": 1,
+   "hybrid_graph": 1,
+   "hybrid_graph_rerank": 1,
+   "hybrid_graph_rerank_nopin": 1
+  },
+  "W10": {
+   "bm25": null,
+   "vector_local": null,
+   "vector_remote": null,
+   "hybrid": null,
+   "hybrid_graph_equal": 8,
+   "hybrid_graph": 1,
+   "hybrid_graph_rerank": 1,
+   "hybrid_graph_rerank_nopin": 1
+  },
+  "W11": {
+   "bm25": null,
+   "vector_local": null,
+   "vector_remote": null,
+   "hybrid": null,
+   "hybrid_graph_equal": 6,
+   "hybrid_graph": 1,
+   "hybrid_graph_rerank": 1,
+   "hybrid_graph_rerank_nopin": 1
+  },
+  "W14": {
+   "bm25": null,
+   "vector_local": null,
+   "vector_remote": null,
+   "hybrid": null,
+   "hybrid_graph_equal": null,
+   "hybrid_graph": 1,
+   "hybrid_graph_rerank": 1,
+   "hybrid_graph_rerank_nopin": 2
+  },
+  "W19": {
+   "bm25": null,
+   "vector_local": null,
+   "vector_remote": null,
+   "hybrid": null,
+   "hybrid_graph_equal": 7,
+   "hybrid_graph": 1,
+   "hybrid_graph_rerank": 1,
+   "hybrid_graph_rerank_nopin": 1
+  },
+  "B00": {
+   "bm25": 4,
+   "vector_local": null,
+   "vector_remote": 10,
+   "hybrid": 4,
+   "hybrid_graph_equal": 3,
+   "hybrid_graph": 3,
+   "hybrid_graph_rerank": 3,
+   "hybrid_graph_rerank_nopin": 3,
+   "full": 3
+  },
+  "B04": {
+   "bm25": 3,
+   "vector_local": 5,
+   "vector_remote": 4,
+   "hybrid": 3,
+   "hybrid_graph_equal": 2,
+   "hybrid_graph": 2,
+   "hybrid_graph_rerank": 3,
+   "hybrid_graph_rerank_nopin": 3,
+   "full": 3
+  },
+  "B05": {
+   "bm25": 5,
+   "vector_local": null,
+   "vector_remote": null,
+   "hybrid": null,
+   "hybrid_graph_equal": 4,
+   "hybrid_graph": 3,
+   "hybrid_graph_rerank": 3,
+   "hybrid_graph_rerank_nopin": 3,
+   "full": 3
+  },
+  "B06": {
+   "bm25": 5,
+   "vector_local": 10,
+   "vector_remote": null,
+   "hybrid": null,
+   "hybrid_graph_equal": 3,
+   "hybrid_graph": 3,
+   "hybrid_graph_rerank": 2,
+   "hybrid_graph_rerank_nopin": 2,
+   "full": 2
+  },
+  "B09": {
+   "bm25": 2,
+   "vector_local": 7,
+   "vector_remote": 5,
+   "hybrid": 3,
+   "hybrid_graph_equal": 2,
+   "hybrid_graph": 2,
+   "hybrid_graph_rerank": 2,
+   "hybrid_graph_rerank_nopin": 2,
+   "full": 2
+  },
+  "M00": {
+   "bm25": 1,
+   "vector_local": 1,
+   "vector_remote": 1,
+   "hybrid": 1,
+   "hybrid_graph_equal": 1,
+   "hybrid_graph": 1,
+   "hybrid_graph_rerank": 1,
+   "hybrid_graph_rerank_nopin": 1,
+   "full": 1
+  },
+  "M02": {
+   "bm25": 1,
+   "vector_local": 1,
+   "vector_remote": 1,
+   "hybrid": 1,
+   "hybrid_graph_equal": 1,
+   "hybrid_graph": 1,
+   "hybrid_graph_rerank": 1,
+   "hybrid_graph_rerank_nopin": 1,
+   "full": 1
+  },
+  "M03": {
+   "bm25": 1,
+   "vector_local": 1,
+   "vector_remote": 1,
+   "hybrid": 1,
+   "hybrid_graph_equal": 1,
+   "hybrid_graph": 1,
+   "hybrid_graph_rerank": 1,
+   "hybrid_graph_rerank_nopin": 1,
+   "full": 1
+  },
+  "M06": {
+   "bm25": 1,
+   "vector_local": 1,
+   "vector_remote": 1,
+   "hybrid": 1,
+   "hybrid_graph_equal": 1,
+   "hybrid_graph": 1,
+   "hybrid_graph_rerank": 2,
+   "hybrid_graph_rerank_nopin": 2,
+   "full": 2
+  },
+  "M07": {
+   "bm25": 1,
+   "vector_local": 1,
+   "vector_remote": 1,
+   "hybrid": 1,
+   "hybrid_graph_equal": 1,
+   "hybrid_graph": 1,
+   "hybrid_graph_rerank": 1,
+   "hybrid_graph_rerank_nopin": 1,
+   "full": 1
+  },
+  "M09": {
+   "bm25": 1,
+   "vector_local": 2,
+   "vector_remote": 2,
+   "hybrid": 1,
+   "hybrid_graph_equal": 1,
+   "hybrid_graph": 1,
+   "hybrid_graph_rerank": 1,
+   "hybrid_graph_rerank_nopin": 1,
+   "full": 1
+  },
+  "M14": {
+   "bm25": 1,
+   "vector_local": 1,
+   "vector_remote": 1,
+   "hybrid": 1,
+   "hybrid_graph_equal": 1,
+   "hybrid_graph": 1,
+   "hybrid_graph_rerank": 1,
+   "hybrid_graph_rerank_nopin": 1,
+   "full": 1
+  },
+  "M15": {
+   "bm25": 1,
+   "vector_local": 1,
+   "vector_remote": 1,
+   "hybrid": 1,
+   "hybrid_graph_equal": 1,
+   "hybrid_graph": 1,
+   "hybrid_graph_rerank": 1,
+   "hybrid_graph_rerank_nopin": 1,
+   "full": 1
+  },
+  "M19": {
+   "bm25": 1,
+   "vector_local": 1,
+   "vector_remote": 1,
+   "hybrid": 1,
+   "hybrid_graph_equal": 1,
+   "hybrid_graph": 1,
+   "hybrid_graph_rerank": 1,
+   "hybrid_graph_rerank_nopin": 1,
+   "full": 1
+  },
+  "M20": {
+   "bm25": 1,
+   "vector_local": 1,
+   "vector_remote": 1,
+   "hybrid": 1,
+   "hybrid_graph_equal": 1,
+   "hybrid_graph": 1,
+   "hybrid_graph_rerank": 1,
+   "hybrid_graph_rerank_nopin": 1,
+   "full": 1
+  },
+  "M26": {
+   "bm25": 1,
+   "vector_local": 1,
+   "vector_remote": 1,
+   "hybrid": 1,
+   "hybrid_graph_equal": 1,
+   "hybrid_graph": 1,
+   "hybrid_graph_rerank": 1,
+   "hybrid_graph_rerank_nopin": 1,
+   "full": 1
+  },
+  "M28": {
+   "bm25": 2,
+   "vector_local": null,
+   "vector_remote": 1,
+   "hybrid": 2,
+   "hybrid_graph_equal": 2,
+   "hybrid_graph": 2,
+   "hybrid_graph_rerank": 1,
+   "hybrid_graph_rerank_nopin": 1,
+   "full": 1
+  },
+  "M31": {
+   "bm25": 1,
+   "vector_local": 1,
+   "vector_remote": 1,
+   "hybrid": 1,
+   "hybrid_graph_equal": 1,
+   "hybrid_graph": 1,
+   "hybrid_graph_rerank": 1,
+   "hybrid_graph_rerank_nopin": 1,
+   "full": 1
+  },
+  "M32": {
+   "bm25": 1,
+   "vector_local": 2,
+   "vector_remote": 1,
+   "hybrid": 1,
+   "hybrid_graph_equal": 1,
+   "hybrid_graph": 1,
+   "hybrid_graph_rerank": 1,
+   "hybrid_graph_rerank_nopin": 1,
+   "full": 1
+  },
+  "M33": {
+   "bm25": 1,
+   "vector_local": 1,
+   "vector_remote": 1,
+   "hybrid": 1,
+   "hybrid_graph_equal": 1,
+   "hybrid_graph": 1,
+   "hybrid_graph_rerank": 1,
+   "hybrid_graph_rerank_nopin": 1,
+   "full": 1
+  },
+  "M35": {
+   "bm25": 1,
+   "vector_local": 1,
+   "vector_remote": 1,
+   "hybrid": 1,
+   "hybrid_graph_equal": 1,
+   "hybrid_graph": 1,
+   "hybrid_graph_rerank": 1,
+   "hybrid_graph_rerank_nopin": 1,
+   "full": 1
+  },
+  "M36": {
+   "bm25": 1,
+   "vector_local": 1,
+   "vector_remote": 1,
+   "hybrid": 1,
+   "hybrid_graph_equal": 1,
+   "hybrid_graph": 1,
+   "hybrid_graph_rerank": 1,
+   "hybrid_graph_rerank_nopin": 1,
+   "full": 1
+  },
+  "M37": {
+   "bm25": 1,
+   "vector_local": 1,
+   "vector_remote": 1,
+   "hybrid": 1,
+   "hybrid_graph_equal": 1,
+   "hybrid_graph": 1,
+   "hybrid_graph_rerank": 1,
+   "hybrid_graph_rerank_nopin": 1,
+   "full": 1
+  },
+  "M38": {
+   "bm25": 1,
+   "vector_local": 1,
+   "vector_remote": 1,
+   "hybrid": 1,
+   "hybrid_graph_equal": 1,
+   "hybrid_graph": 1,
+   "hybrid_graph_rerank": 1,
+   "hybrid_graph_rerank_nopin": 1,
+   "full": 1
+  },
+  "M39": {
+   "bm25": 2,
+   "vector_local": 2,
+   "vector_remote": 1,
+   "hybrid": 1,
+   "hybrid_graph_equal": 1,
+   "hybrid_graph": 1,
+   "hybrid_graph_rerank": 1,
+   "hybrid_graph_rerank_nopin": 1,
+   "full": 1
+  },
+  "M40": {
+   "bm25": 1,
+   "vector_local": 4,
+   "vector_remote": 1,
+   "hybrid": 1,
+   "hybrid_graph_equal": 1,
+   "hybrid_graph": 1,
+   "hybrid_graph_rerank": 1,
+   "hybrid_graph_rerank_nopin": 1,
+   "full": 1
+  },
+  "M41": {
+   "bm25": 1,
+   "vector_local": 1,
+   "vector_remote": 1,
+   "hybrid": 1,
+   "hybrid_graph_equal": 1,
+   "hybrid_graph": 1,
+   "hybrid_graph_rerank": 1,
+   "hybrid_graph_rerank_nopin": 1,
+   "full": 1
+  },
+  "M43": {
+   "bm25": 1,
+   "vector_local": 1,
+   "vector_remote": 1,
+   "hybrid": 1,
+   "hybrid_graph_equal": 1,
+   "hybrid_graph": 1,
+   "hybrid_graph_rerank": 1,
+   "hybrid_graph_rerank_nopin": 1,
+   "full": 1
+  },
+  "M45": {
+   "bm25": 1,
+   "vector_local": 2,
+   "vector_remote": 2,
+   "hybrid": 1,
+   "hybrid_graph_equal": 1,
+   "hybrid_graph": 1,
+   "hybrid_graph_rerank": 1,
+   "hybrid_graph_rerank_nopin": 1,
+   "full": 1
+  },
+  "R00": {
+   "bm25": 1,
+   "vector_local": null,
+   "vector_remote": 4,
+   "hybrid": 2,
+   "hybrid_graph_equal": 1,
+   "hybrid_graph": 2,
+   "hybrid_graph_rerank": 2,
+   "hybrid_graph_rerank_nopin": 2,
+   "full": 2
+  },
+  "R01": {
+   "bm25": 1,
+   "vector_local": null,
+   "vector_remote": 1,
+   "hybrid": 1,
+   "hybrid_graph_equal": 1,
+   "hybrid_graph": 1,
+   "hybrid_graph_rerank": 1,
+   "hybrid_graph_rerank_nopin": 1,
+   "full": 1
+  },
+  "R06": {
+   "bm25": 1,
+   "vector_local": 2,
+   "vector_remote": 1,
+   "hybrid": 1,
+   "hybrid_graph_equal": 1,
+   "hybrid_graph": 1,
+   "hybrid_graph_rerank": 1,
+   "hybrid_graph_rerank_nopin": 1,
+   "full": 1
+  },
+  "R07": {
+   "bm25": 2,
+   "vector_local": 4,
+   "vector_remote": 2,
+   "hybrid": 2,
+   "hybrid_graph_equal": 2,
+   "hybrid_graph": 2,
+   "hybrid_graph_rerank": 1,
+   "hybrid_graph_rerank_nopin": 1,
+   "full": 1
+  },
+  "R08": {
+   "bm25": 1,
+   "vector_local": 2,
+   "vector_remote": 3,
+   "hybrid": 2,
+   "hybrid_graph_equal": 2,
+   "hybrid_graph": 2,
+   "hybrid_graph_rerank": 4,
+   "hybrid_graph_rerank_nopin": 4,
+   "full": 4
+  },
+  "W00": {
+   "bm25": null,
+   "vector_local": null,
+   "vector_remote": null,
+   "hybrid": null,
+   "hybrid_graph_equal": 8,
+   "hybrid_graph": 1,
+   "hybrid_graph_rerank": 1,
+   "hybrid_graph_rerank_nopin": 1,
+   "full": 1
+  },
+  "W02": {
+   "bm25": 1,
+   "vector_local": null,
+   "vector_remote": null,
+   "hybrid": null,
+   "hybrid_graph_equal": 1,
+   "hybrid_graph": 1,
+   "hybrid_graph_rerank": 1,
+   "hybrid_graph_rerank_nopin": 1,
+   "full": 1
+  },
+  "W03": {
+   "bm25": null,
+   "vector_local": null,
+   "vector_remote": null,
+   "hybrid": null,
+   "hybrid_graph_equal": 3,
+   "hybrid_graph": 1,
+   "hybrid_graph_rerank": 1,
+   "hybrid_graph_rerank_nopin": 1,
+   "full": 1
+  },
+  "W09": {
+   "bm25": null,
+   "vector_local": null,
+   "vector_remote": null,
+   "hybrid": null,
+   "hybrid_graph_equal": 4,
+   "hybrid_graph": 1,
+   "hybrid_graph_rerank": 1,
+   "hybrid_graph_rerank_nopin": 1,
+   "full": 1
+  },
+  "W12": {
+   "bm25": null,
+   "vector_local": null,
+   "vector_remote": null,
+   "hybrid": null,
+   "hybrid_graph_equal": 9,
+   "hybrid_graph": 1,
+   "hybrid_graph_rerank": 1,
+   "hybrid_graph_rerank_nopin": 1,
+   "full": 1
+  },
+  "W13": {
+   "bm25": null,
+   "vector_local": null,
+   "vector_remote": null,
+   "hybrid": null,
+   "hybrid_graph_equal": null,
+   "hybrid_graph": 1,
+   "hybrid_graph_rerank": 1,
+   "hybrid_graph_rerank_nopin": 1,
+   "full": 1
+  },
+  "W15": {
+   "bm25": null,
+   "vector_local": null,
+   "vector_remote": null,
+   "hybrid": null,
+   "hybrid_graph_equal": 7,
+   "hybrid_graph": 1,
+   "hybrid_graph_rerank": 1,
+   "hybrid_graph_rerank_nopin": 2,
+   "full": 1
+  },
+  "W16": {
+   "bm25": null,
+   "vector_local": null,
+   "vector_remote": null,
+   "hybrid": null,
+   "hybrid_graph_equal": 3,
+   "hybrid_graph": 1,
+   "hybrid_graph_rerank": 1,
+   "hybrid_graph_rerank_nopin": 1,
+   "full": 1
+  },
+  "W17": {
+   "bm25": null,
+   "vector_local": null,
+   "vector_remote": null,
+   "hybrid": null,
+   "hybrid_graph_equal": null,
+   "hybrid_graph": 1,
+   "hybrid_graph_rerank": 1,
+   "hybrid_graph_rerank_nopin": 1,
+   "full": 1
+  },
+  "W18": {
+   "bm25": null,
+   "vector_local": null,
+   "vector_remote": null,
+   "hybrid": null,
+   "hybrid_graph_equal": 8,
+   "hybrid_graph": 1,
+   "hybrid_graph_rerank": 1,
+   "hybrid_graph_rerank_nopin": 1,
+   "full": 1
+  }
+ },
+ "usage_after": {
+  "day": "2026-12-03",
+  "calls": 7957,
+  "failed": 0,
+  "prompt_tokens": 14655680,
+  "completion_tokens": 63314,
+  "cost_cny": 13.337,
+  "total_cost_cny": 13.337,
+  "total_calls": 7957,
+  "by_kind": {
+   "embed": {
+    "calls": 7163,
+    "tokens": 12524973,
+    "cost_cny": 6.26234
+   },
+   "chat": {
+    "calls": 465,
+    "tokens": 495917,
+    "cost_cny": 6.22545
+   },
+   "rerank": {
+    "calls": 329,
+    "tokens": 1698104,
+    "cost_cny": 0.84907
+   }
+  },
+  "online_calls": 13,
+  "online_cost_cny": 0.1067,
+  "batch_cost_cny": 13.2303
+ },
+ "generated_at": "2026-12-03 15:46:01",
+ "answers": {
+  "n": 30,
+  "ids": [
+   "M00",
+   "M02",
+   "M03",
+   "M06",
+   "M07",
+   "M09",
+   "M14",
+   "M15",
+   "M19",
+   "M20",
+   "M26",
+   "M28",
+   "M31",
+   "M32",
+   "M33",
+   "M35",
+   "M36",
+   "M37",
+   "M38",
+   "M39",
+   "M40",
+   "M41",
+   "M43",
+   "M45",
+   "W16",
+   "R08",
+   "B00",
+   "R01",
+   "R07",
+   "W18"
+  ],
+  "llm_mode": 30,
+  "gold_in_sources": 0.9667,
+  "verify_counts": {
+   "partial": 34,
+   "supported": 93,
+   "abstain": 7,
+   "unsupported": 2,
+   "no_cite": 5
+  },
+  "hint_n": 11,
+  "hint_in_llm_answer": 9,
+  "hint_in_extractive": 8,
+  "latency_ms": {
+   "understand": {
+    "p50": 2664.0,
+    "p95": 3519.0,
+    "n": 30
+   },
+   "recall": {
+    "p50": 424.0,
+    "p95": 630.6,
+    "n": 30
+   },
+   "rerank": {
+    "p50": 465.0,
+    "p95": 537.9,
+    "n": 30
+   },
+   "validity": {
+    "p50": 0.0,
+    "p95": 8.6,
+    "n": 30
+   },
+   "generate": {
+    "p50": 4351.5,
+    "p95": 6168.6,
+    "n": 30
+   },
+   "verify": {
+    "p50": 3792.0,
+    "p95": 5195.6,
+    "n": 30
+   },
+   "total": {
+    "p50": 11979.0,
+    "p95": 16806.6,
+    "n": 30
+   },
+   "first_token": {
+    "p50": 1622.5,
+    "p95": 2172.2,
+    "n": 30
+   }
+  }
+ },
+ "judge": {
+  "n": 30,
+  "n_asked": 30,
+  "unparsable": 0,
+  "model": "qwen4-max",
+  "correctness": {
+   "correct": 23,
+   "partial": 5,
+   "wrong": 2
+  },
+  "citation": {
+   "all": 27,
+   "most": 3
+  },
+  "rows": [
+   {
+    "id": "M00",
+    "correctness": "correct",
+    "citation": "all",
+    "reason": "回答准确概括了国办发〔2006〕25号的核心意见，各引用均有对应资料支撑"
+   },
+   {
+    "id": "M02",
+    "correctness": "partial",
+    "citation": "most",
+    "reason": "包装、动态监管平台、码头泊位等要点正确且有据，但混入十二五规划及综合治理方案内容，未覆盖工作方案全貌；[3][4]引用属实但非本文件。"
+   },
+   {
+    "id": "M03",
+    "correctness": "correct",
+    "citation": "all",
+    "reason": "{\"correctness\": \"correct\", \"citation\": \"all\", \"reason\": \"回答准确指出湖北定位为\"联结东西、承接南北\"的"
+   },
+   {
+    "id": "M06",
+    "correctness": "correct",
+    "citation": "all",
+    "reason": "回答涵盖保留传统服务、适老化改造、教育培训等核心措施，与标准出处文件一致，各引用均有原文支撑。"
+   },
+   {
+    "id": "M07",
+    "correctness": "correct",
+    "citation": "all",
+    "reason": "回答日期2024年12月12日与批复落款一致，引用资料均支撑所述内容。"
+   },
+   {
+    "id": "M09",
+    "correctness": "partial",
+    "citation": "all",
+    "reason": "仅列出2条宁夏经验及四大方面，未完整回答48项典型做法；引用均有原文支撑。"
+   },
+   {
+    "id": "M14",
+    "correctness": "partial",
+    "citation": "all",
+    "reason": "仅列清理强制性、复审推荐性、优化程序三项，遗漏团体标准试点等行动计划内容；引用均有支撑"
+   },
+   {
+    "id": "M15",
+    "correctness": "correct",
+    "citation": "all",
+    "reason": "准确答出国家资金上支持并纳入国家计划、地方纳入长远和年度规划及基金等，引用[1]均支撑"
+   },
+   {
+    "id": "M19",
+    "correctness": "correct",
+    "citation": "all",
+    "reason": "回答明确2小时内网络直报，与标准答案一致；[1][2]原文均支撑相关表述。"
+   },
+   {
+    "id": "M20",
+    "correctness": "correct",
+    "citation": "all",
+    "reason": "回答5年与标准答案一致，所引[1]原文完整支撑各项表述"
+   },
+   {
+    "id": "M26",
+    "correctness": "correct",
+    "citation": "all",
+    "reason": "{\"correctness\": \"correct\", \"citation\": \"all\", \"reason\": \"回答含标准答案\"经济特区\"，并准确引用2016"
+   },
+   {
+    "id": "M28",
+    "correctness": "correct",
+    "citation": "all",
+    "reason": "650名与标准答案一致，领导职数、另行核定及1998年450名、2000年750名的补充均有原文支撑。"
+   },
+   {
+    "id": "M31",
+    "correctness": "wrong",
+    "citation": "all",
+    "reason": "标准答案为5%，系统未给出该比例，称找不到规定；所引资料确实不含该内容，引用本身无误。"
+   },
+   {
+    "id": "M32",
+    "correctness": "correct",
+    "citation": "all",
+    "reason": "四项主要任务与原文一致，组成人员及办公室职责等补充信息均有引用支撑"
+   },
+   {
+    "id": "M33",
+    "correctness": "correct",
+    "citation": "all",
+    "reason": "回答准确指出省级口岸管理部门会同计划、财政部门制定五年规划并报国家口岸办，与资料[1]一致；[2]引用也正确。"
+   },
+   {
+    "id": "M35",
+    "correctness": "correct",
+    "citation": "most",
+    "reason": "正确指出由国务院、中央军委批转下发，引用基本支撑；但文号国发〔2004〕15号及发文日期资料未载明。"
+   },
+   {
+    "id": "M36",
+    "correctness": "correct",
+    "citation": "all",
+    "reason": "回答2000万吨与标准答案一致，附加目标数据也与引用[1]原文完全吻合"
+   },
+   {
+    "id": "M37",
+    "correctness": "correct",
+    "citation": "most",
+    "reason": "荣誉称号与标准答案一致；职务、签署人等引用有据，但文号国函〔2006〕31号资料未载。"
+   },
+   {
+    "id": "M38",
+    "correctness": "correct",
+    "citation": "all",
+    "reason": "核心答案16%与标准一致，[1][3][4][6]引用均有原文支撑"
+   },
+   {
+    "id": "M39",
+    "correctness": "correct",
+    "citation": "all",
+    "reason": "回答2800万亩以上与标准答案一致，[1]直接支撑；[6][4][2]对定义和全国目标的引用也基本对应。"
+   },
+   {
+    "id": "M40",
+    "correctness": "correct",
+    "citation": "all",
+    "reason": "回答完整准确列出2020年工作目标，与资料[1]原文一致，引用充分支撑。"
+   },
+   {
+    "id": "M41",
+    "correctness": "correct",
+    "citation": "all",
+    "reason": "准确列出便捷高效、规范统一、宽进严管三原则并正确释义，引用[1][2]均支撑。"
+   },
+   {
+    "id": "M43",
+    "correctness": "partial",
+    "citation": "all",
+    "reason": "职能配置部分正确，但内设机构未答出；文号国办发〔1999〕6号无资料支撑，其余引用均可对应。"
+   },
+   {
+    "id": "M45",
+    "correctness": "correct",
+    "citation": "all",
+    "reason": "核心内容准确引用了标准出处文件关于自贸区战略的部署，各引用均有资料支撑。"
+   },
+   {
+    "id": "W16",
+    "correctness": "correct",
+    "citation": "all",
+    "reason": "准确说明文件为转发8部门整治油气田及管道治安秩序专项行动方案，日期、部门、报送要求均与引用原文一致"
+   },
+   {
+    "id": "R08",
+    "correctness": "wrong",
+    "citation": "all",
+    "reason": "资料中多份《修改和废止部分行政法规的决定》可作答，系统却称找不到；所引各条内容本身与原文相符。"
+   },
+   {
+    "id": "B00",
+    "correctness": "partial",
+    "citation": "all",
+    "reason": "正确识别了煤炭资源有偿使用制度改革批复，但遗漏了下井带班指导意见通知；山西试点批复是贯彻落实而非依据制定。引用均有支撑。"
+   },
+   {
+    "id": "R01",
+    "correctness": "correct",
+    "citation": "all",
+    "reason": "正确指出国办发〔2002〕40号通知停止执行该文件，日期及背景均与引用原文一致"
+   },
+   {
+    "id": "R07",
+    "correctness": "correct",
+    "citation": "all",
+    "reason": "正确指出《两用物项出口管制条例》第五十条废止该条例，施行日期及一并废止清单均与资料[1]一致"
+   },
+   {
+    "id": "W18",
+    "correctness": "correct",
+    "citation": "all",
+    "reason": "正确识别文件并概述厂办大集体改革背景与要求，引用[1][2]均支撑所述内容"
+   }
+  ],
+  "caveat": "裁判与生成用的是同一个模型（Key 只开放了这一个对话模型），可能偏宽"
+ },
+ "agreement": {
+  "n": 18,
+  "exact_correctness": 16,
+  "binary_correct_vs_not": 16,
+  "rate_exact": 0.8889,
+  "rate_binary": 0.8889,
+  "manual_correct": 16,
+  "judge_correct_same_items": 14,
+  "disagreements": [
+   {
+    "id": "M02",
+    "manual": "correct",
+    "judge": "partial",
+    "note": "包装、监控平台、准入、码头四方面都来自资料；末句是失效文件识别的提醒"
+   },
+   {
+    "id": "M14",
+    "manual": "correct",
+    "judge": "partial",
+    "note": "复审修订、简化程序、时间表与行动计划一致"
+   }
+  ],
+  "annotator": "开发者本人（读问题、标准出处题名、答案片段和系统回答后逐条判断；判断时没有看裁判结论）"
+ }
+}

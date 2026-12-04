@@ -1,0 +1,23 @@
+.venv/
+__pycache__/
+.pytest_cache/
+# 可由 run_pipeline.ps1 重新生成的大文件
+data/raw/html/
+data/index/
+screenshots/review/
+
+# v2：密钥、本地设置、会话密钥、日志、前端构建依赖、评测缓存
+config/
+logs/
+*.env
+settings.local.json
+session_secret.key
+tools/frontend/node_modules/
+tools/frontend/build/
+data/eval/v2_cache/
+data/cache/
+
+# 超大中间数据（单文件 >50 MB，可用 run_pipeline.ps1 重新生成）与私有面试笔记
+data/processed/chunks.jsonl
+data/processed/docs.jsonl
+讲解手册.md

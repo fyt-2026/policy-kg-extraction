@@ -1,0 +1,8 @@
+{
+ "model": "text-embedding-v4",
+ "dim": 1024,
+ "n": 30,
+ "chars": 10071,
+ "tokens": 5740,
+ "tokens_per_char": 0.57
+}

@@ -1,0 +1,25 @@
+{
+ "annotator": "开发者本人（读问题、标准出处题名、答案片段和系统回答后逐条判断；判断时没有看裁判结论）",
+ "answers_version": "关掉 json_object 模式后重跑的 30 题回答（2026-12-03）",
+ "criteria": "correct = 关键信息正确且切题；partial = 部分正确或漏了关键点；wrong = 错误、编造，或没有回答出问题",
+ "rows": [
+  {"id": "M00", "correctness": "correct", "note": "引用了标准文件，减负担、公示、财政补助等要点都对"},
+  {"id": "M02", "correctness": "correct", "note": "包装、监控平台、准入、码头四方面都来自资料；末句是失效文件识别的提醒"},
+  {"id": "M03", "correctness": "correct", "note": "含标准片段“联结东西”"},
+  {"id": "M06", "correctness": "correct", "note": "保留传统方式、适老化改造、培训三方面与标准文件一致"},
+  {"id": "M07", "correctness": "correct", "note": "给出批复日期和文号"},
+  {"id": "M09", "correctness": "partial", "note": "说出了四类经验，但只举了资料里两条宁夏的例子，没有说清共表扬多少项"},
+  {"id": "M14", "correctness": "correct", "note": "复审修订、简化程序、时间表与行动计划一致"},
+  {"id": "M15", "correctness": "correct", "note": "纳入国家和地方计划、专项基金，出自 1986 年文件"},
+  {"id": "M19", "correctness": "correct", "note": "含标准片段“2小时”"},
+  {"id": "M20", "correctness": "correct", "note": "含标准片段“5年”"},
+  {"id": "M26", "correctness": "correct", "note": "含“经济特区”，并区分了新旧两版规划"},
+  {"id": "M28", "correctness": "correct", "note": "含标准片段“650名”，还说明了后来的调整"},
+  {"id": "M31", "correctness": "wrong", "note": "标准文件《农民专业合作社登记管理条例》没进资料，回答说找不到，问题没答上（标准片段“5%”）"},
+  {"id": "M32", "correctness": "correct", "note": "四项任务与成立决定一致"},
+  {"id": "M33", "correctness": "correct", "note": "省级和全国两级的制定主体都对"},
+  {"id": "M35", "correctness": "correct", "note": "批转方式、文号、下发对象都对"},
+  {"id": "M36", "correctness": "correct", "note": "含标准片段“2000万吨”"},
+  {"id": "M37", "correctness": "correct", "note": "含标准片段“雷锋式消防战士”"}
+ ]
+}

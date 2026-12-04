@@ -1,0 +1,1259 @@
+{
+ "corpus": {
+  "source": "中国政府网 国务院政策文件库「国务院文件」栏目 https://www.gov.cn/zhengce/zhengceku/ （列表接口 sousuo.www.gov.cn/search-gov/data，type=gwyzcwjk）",
+  "license": "《中华人民共和国著作权法》第五条：法律、法规，国家机关的决议、决定、命令和其他具有立法、行政、司法性质的文件及其官方正式译文，不适用本法（不受著作权保护）。robots.txt 未禁止 /zhengce/。",
+  "crawled_at": "2026-12-02 17:21:53",
+  "list_rows": {
+   "value": 6230,
+   "unit": "条",
+   "how": "列表接口分页（每页 50）去重后的条数",
+   "source": "data/raw/crawl_log.json"
+  },
+  "pages_downloaded": {
+   "value": 6230,
+   "unit": "页",
+   "how": "详情页 HTTP 200 并保存为 gzip 的数量",
+   "source": "data/raw/crawl_log.json"
+  },
+  "crawl_seconds": {
+   "value": 1923.8,
+   "unit": "秒",
+   "how": "4 线程、全局请求间隔 >=0.3s 的总耗时",
+   "source": "data/raw/crawl_log.json"
+  },
+  "dropped_image_only": {
+   "value": 269,
+   "unit": "份",
+   "how": "正文 <30 字（多为只有扫描图片的 1980 年代文件，未做 OCR）",
+   "source": "reports/clean_stats.json"
+  },
+  "dropped_near_dup": {
+   "value": 5,
+   "unit": "份",
+   "how": "SimHash(字 3-gram, 前 3000 字) 海明距离 <=3 且题名相同",
+   "source": "reports/clean_stats.json"
+  },
+  "dropped_exact_dup": {
+   "value": 0,
+   "unit": "份",
+   "how": "规范化正文 md5 相同",
+   "source": "reports/clean_stats.json"
+  },
+  "docs": {
+   "value": 5956,
+   "unit": "份",
+   "how": "清洗去重后入库的文件数",
+   "source": "reports/clean_stats.json"
+  },
+  "year_range": {
+   "value": "1969-2026",
+   "unit": "",
+   "how": "成文日期年份范围",
+   "source": "reports/clean_stats.json"
+  },
+  "chunks": {
+   "value": 67410,
+   "unit": "块",
+   "how": "按段落聚合、每块 <=360 字（超长段按句切），块间不重叠",
+   "source": "reports/clean_stats.json"
+  },
+  "chunk_len_p50": {
+   "value": 305,
+   "unit": "字",
+   "how": "块长度中位数",
+   "source": "reports/clean_stats.json"
+  },
+  "total_chars": {
+   "value": 19195297,
+   "unit": "字",
+   "how": "入库文件正文总字数",
+   "source": "reports/clean_stats.json"
+  },
+  "header_lines_removed": {
+   "value": 15454,
+   "unit": "行",
+   "how": "正文开头重复的标题/文号/令号行",
+   "source": "reports/clean_stats.json"
+  }
+ },
+ "extraction": {
+  "relations": {
+   "value": 44943,
+   "unit": "条",
+   "how": "规则+词典抽出的全部关系（含元数据直接得到的发布/属于分类）",
+   "source": "reports/extract_stats.json"
+  },
+  "by_relation": {
+   "value": {
+    "涉及主题": 9126,
+    "引用": 6364,
+    "发布": 6229,
+    "属于分类": 5956,
+    "负责": 4337,
+    "涉及地区": 4109,
+    "主送": 2319,
+    "依据": 2082,
+    "答复": 1426,
+    "牵头": 1289,
+    "修订": 679,
+    "批准": 516,
+    "转发": 321,
+    "废止": 190
+   },
+   "unit": "",
+   "how": "各关系条数",
+   "source": "reports/extract_stats.json"
+  },
+  "doc_relations": {
+   "value": 11257,
+   "unit": "条",
+   "how": "文件-文件关系（引用/依据/修订/废止/批准/答复）合计",
+   "source": "reports/extract_stats.json"
+  },
+  "doc_to_doc_in_corpus": {
+   "value": 2239,
+   "unit": "条",
+   "how": "其中两端都是库内文件的",
+   "source": "reports/extract_stats.json"
+  },
+  "doc_to_external": {
+   "value": 9018,
+   "unit": "条",
+   "how": "指向库外文件（法律、部门文件、请示等）的关系",
+   "source": "reports/extract_stats.json"
+  },
+  "precision_test_v2": {
+   "value": 0.939,
+   "unit": "",
+   "how": "test 抽样：12 类规则关系各随机 15 条（seed=11），逐条读原句人工判对错，169/180",
+   "source": "reports/extract_precision.json"
+  },
+  "precision_test_v2_weighted": {
+   "value": 0.934,
+   "unit": "",
+   "how": "按全库各关系条数加权的估计",
+   "source": "reports/extract_precision.json"
+  },
+  "precision_dev_v1": {
+   "value": 0.867,
+   "unit": "",
+   "how": "改规则前的 dev 抽样（seed=7），143/165，用来找错误",
+   "source": "reports/extract_precision.json"
+  },
+  "precision_v2_1_same_sample": {
+   "value": 0.955,
+   "unit": "",
+   "how": "v2.1 在同一 test 样本上（看过 test 后加的过滤，偏乐观，仅供参考）",
+   "source": "reports/extract_precision.json"
+  },
+  "annotator": "开发者本人逐条核对，没有第二人复核；面试前建议本人再抽查一遍"
+ },
+ "graph": {
+  "nodes": {
+   "value": 12192,
+   "unit": "个",
+   "how": "networkx.MultiDiGraph 节点数",
+   "source": "reports/graph_stats.json"
+  },
+  "edges": {
+   "value": 45001,
+   "unit": "条",
+   "how": "边数（含 隶属：地级市->省）",
+   "source": "reports/graph_stats.json"
+  },
+  "nodes_by_type": {
+   "value": {
+    "doc": 5956,
+    "extdoc": 5849,
+    "topic": 134,
+    "org": 125,
+    "region": 106,
+    "category": 22
+   },
+   "unit": "",
+   "how": "按类型",
+   "source": "reports/graph_stats.json"
+  },
+  "largest_component_nodes": {
+   "value": 12192,
+   "unit": "个",
+   "how": "最大弱连通分量的节点数",
+   "source": "reports/graph_stats.json"
+  }
+ },
+ "index": {
+  "embed_model": "BAAI/bge-small-zh-v1.5",
+  "embed_dim": 512,
+  "embed_seconds": {
+   "value": 860.2,
+   "unit": "秒",
+   "how": "CPU 上为全部块编码向量的耗时（batch=64）",
+   "source": "reports/index_stats.json"
+  },
+  "embed_chunks_per_s": {
+   "value": 78.4,
+   "unit": "块/秒",
+   "how": "编码速度",
+   "source": "reports/index_stats.json"
+  },
+  "bm25_vocab": {
+   "value": 101106,
+   "unit": "词",
+   "how": "jieba 搜索模式分词 + 领域词典后的词表大小",
+   "source": "reports/index_stats.json"
+  }
+ },
+ "retrieval_eval": {
+  "n_questions": {
+   "value": 88,
+   "unit": "题",
+   "how": "手写 48 + 文号 20 + 关系 20；构建方式见 pipeline/s06_evalset.py",
+   "source": "data/eval/evalset.json"
+  },
+  "metric_def": "文件级：前 k 名里出现任一金标准文件即命中；MRR@10 为首个金标准名次倒数的平均；同题名重复发布都算金标准",
+  "modes": {
+   "bm25": {
+    "label": "BM25",
+    "hit@1": 0.5568,
+    "hit@3": 0.7273,
+    "hit@5": 0.7727,
+    "hit@10": 0.7727,
+    "mrr@10": 0.6504
+   },
+   "vector": {
+    "label": "向量",
+    "hit@1": 0.4432,
+    "hit@3": 0.625,
+    "hit@5": 0.6705,
+    "hit@10": 0.6932,
+    "mrr@10": 0.5401
+   },
+   "hybrid": {
+    "label": "BM25+向量",
+    "hit@1": 0.5568,
+    "hit@3": 0.6932,
+    "hit@5": 0.7273,
+    "hit@10": 0.7727,
+    "mrr@10": 0.6295
+   },
+   "graph": {
+    "label": "图谱",
+    "hit@1": 0.4659,
+    "hit@3": 0.6136,
+    "hit@5": 0.625,
+    "hit@10": 0.625,
+    "mrr@10": 0.5407
+   },
+   "hybrid_graph": {
+    "label": "融合+图谱",
+    "hit@1": 0.8068,
+    "hit@3": 0.9659,
+    "hit@5": 1.0,
+    "hit@10": 1.0,
+    "mrr@10": 0.8854
+   },
+   "hybrid_graph_eq": {
+    "label": "融合+图谱(等权)",
+    "hit@1": 0.6136,
+    "hit@3": 0.7727,
+    "hit@5": 0.8977,
+    "hit@10": 0.9886,
+    "mrr@10": 0.7249
+   }
+  },
+  "subsets": {
+   "manual": {
+    "bm25": {
+     "hit@1": 0.8542,
+     "hit@5": 0.9792,
+     "mrr@10": 0.9167,
+     "n": 48
+    },
+    "vector": {
+     "hit@1": 0.7708,
+     "hit@5": 0.9792,
+     "mrr@10": 0.8663,
+     "n": 48
+    },
+    "hybrid": {
+     "hit@1": 0.9167,
+     "hit@5": 1.0,
+     "mrr@10": 0.9497,
+     "n": 48
+    },
+    "graph": {
+     "hit@1": 0.25,
+     "hit@5": 0.3125,
+     "mrr@10": 0.2812,
+     "n": 48
+    },
+    "hybrid_graph": {
+     "hit@1": 0.9167,
+     "hit@5": 1.0,
+     "mrr@10": 0.9444,
+     "n": 48
+    },
+    "hybrid_graph_eq": {
+     "hit@1": 0.9167,
+     "hit@5": 0.9792,
+     "mrr@10": 0.9427,
+     "n": 48
+    }
+   },
+   "wenhao": {
+    "bm25": {
+     "hit@1": 0.05,
+     "hit@5": 0.1,
+     "mrr@10": 0.075,
+     "n": 20
+    },
+    "vector": {
+     "hit@1": 0.0,
+     "hit@5": 0.05,
+     "mrr@10": 0.0167,
+     "n": 20
+    },
+    "hybrid": {
+     "hit@1": 0.0,
+     "hit@5": 0.1,
+     "mrr@10": 0.0417,
+     "n": 20
+    },
+    "graph": {
+     "hit@1": 1.0,
+     "hit@5": 1.0,
+     "mrr@10": 1.0,
+     "n": 20
+    },
+    "hybrid_graph": {
+     "hit@1": 1.0,
+     "hit@5": 1.0,
+     "mrr@10": 1.0,
+     "n": 20
+    },
+    "hybrid_graph_eq": {
+     "hit@1": 0.15,
+     "hit@5": 0.65,
+     "mrr@10": 0.3242,
+     "n": 20
+    }
+   },
+   "relation": {
+    "bm25": {
+     "hit@1": 0.35,
+     "hit@5": 0.95,
+     "mrr@10": 0.5867,
+     "n": 20
+    },
+    "vector": {
+     "hit@1": 0.1,
+     "hit@5": 0.55,
+     "mrr@10": 0.2805,
+     "n": 20
+    },
+    "hybrid": {
+     "hit@1": 0.25,
+     "hit@5": 0.7,
+     "mrr@10": 0.4489,
+     "n": 20
+    },
+    "graph": {
+     "hit@1": 0.45,
+     "hit@5": 1.0,
+     "mrr@10": 0.7042,
+     "n": 20
+    },
+    "hybrid_graph": {
+     "hit@1": 0.35,
+     "hit@5": 1.0,
+     "mrr@10": 0.6292,
+     "n": 20
+    },
+    "hybrid_graph_eq": {
+     "hit@1": 0.35,
+     "hit@5": 0.95,
+     "mrr@10": 0.603,
+     "n": 20
+    }
+   }
+  },
+  "latency_ms": {
+   "value": {
+    "bm25": {
+     "p50": 1.6,
+     "p95": 2.7,
+     "mean": 1.7
+    },
+    "vector": {
+     "p50": 17.6,
+     "p95": 29.9,
+     "mean": 19.5
+    },
+    "hybrid": {
+     "p50": 19.7,
+     "p95": 26.8,
+     "mean": 20.8
+    },
+    "graph": {
+     "p50": 17.7,
+     "p95": 32.3,
+     "mean": 19.6
+    },
+    "hybrid_graph": {
+     "p50": 22.5,
+     "p95": 38.2,
+     "mean": 25.2
+    },
+    "hybrid_graph_eq": {
+     "p50": 23.0,
+     "p95": 36.3,
+     "mean": 25.2
+    }
+   },
+   "unit": "ms",
+   "how": "kb.search() 墙钟时间，每题每模式 1 次，预热后，numpy.percentile 取 P50/P95；CPU 单进程",
+   "source": "reports/eval_results.json"
+  },
+  "answer_hint_rate": {
+   "value": 0.7778,
+   "unit": "",
+   "how": "写了 hint 的 27 道手写题中，抽取的 3 句答案含 hint 的比例（21/27）",
+   "source": "reports/eval_results.json"
+  },
+  "answer_latency_ms": {
+   "value": {
+    "p50": 189.9,
+    "p95": 327.1
+   },
+   "unit": "ms",
+   "how": "检索 + 候选句再编码 + 选句的总耗时",
+   "source": "reports/eval_results.json"
+  },
+  "caveats": [
+   "关系题的金标准来自抽取结果本身，对图谱有利；手写题与图谱无关，最公平。",
+   "图谱一路的 RRF 权重（3 / 1 / 0.5）和“文号/《题名》精确命中置顶”都是看过等权版结果后按规则加的，没做网格搜索；等权、不置顶的版本一并保留在 modes.hybrid_graph_eq，可以对照。",
+   "手写题由开发者阅读原文后改写，难免带有原文用词，BM25 因此表现较好。"
+  ],
+  "env": {
+   "python": "3.12.16",
+   "machine": "Intel64 Family 6 Model 85 Stepping 4, GenuineIntel",
+   "os": "Windows-11-10.0.26200-SP0",
+   "device": "CPU"
+  },
+  "generated_at": "2026-12-02 18:54:48"
+ },
+ "generated_at": "2026-12-02 19:10:10",
+ "v2": {
+  "generated_at": "2026-12-03 16:39:21",
+  "names": {
+   "full": "非结构化政策文本抽取与知识图谱构建",
+   "short": "政策文件数据图谱",
+   "feature": "失效文件识别"
+  },
+  "models": {
+   "llm": "qwen4-max",
+   "rerank": "qwen3-rerank",
+   "embedding": "text-embedding-v4（1024 维）",
+   "local_embedding": "BAAI/bge-small-zh-v1.5",
+   "prices_cny_per_m_tokens": {
+    "qwen4-max": [
+     10.0,
+     30.0
+    ],
+    "qwen3-rerank": [
+     0.5,
+     0.0
+    ],
+    "text-embedding-v4": [
+     0.5,
+     0.0
+    ]
+   },
+   "note": "这把 Key 设了模型白名单，只开放这三个；价格为百炼北京地域原价（2026-12-03 查文档）"
+  },
+  "llm_spend": {
+   "value": 13.43,
+   "unit": "元",
+   "how": "logs/llm_usage.jsonl 里所有调用按原价估算的花费之和（含重建索引、评测、截图和调试）",
+   "source": "logs/llm_usage.jsonl"
+  },
+  "llm_calls": {
+   "value": 7967,
+   "unit": "次",
+   "how": "同上，调用次数",
+   "source": "logs/llm_usage.jsonl"
+  },
+  "graph_map": {
+   "nodes": {
+    "value": 2208,
+    "unit": "个",
+    "how": "全局地图的点：有文件-文件关系的库内文件 + 被引用 >=6 次的库外文件 + 前 60 个部委 + 前 90 个主题",
+    "source": "reports/graphmap_stats.json"
+   },
+   "edges": {
+    "value": 10207,
+    "unit": "条",
+    "how": "地图里的线（同一对点只留一条）",
+    "source": "reports/graphmap_stats.json"
+   },
+   "communities_named": {
+    "value": 14,
+    "unit": "个",
+    "how": "Louvain（seed=42）分出的社区里 >=25 个点的，按社区内连边最多的主题词命名",
+    "source": "reports/graphmap_stats.json"
+   },
+   "modularity": {
+    "value": 0.6344,
+    "unit": "",
+    "how": "Louvain 划分的模块度",
+    "source": "reports/graphmap_stats.json"
+   },
+   "layout": {
+    "value": "ForceAtlas2（Barnes-Hut、linLog、strong gravity）900 轮 + noverlap，构建时算好",
+    "unit": "",
+    "how": "tools/frontend/layout.mjs",
+    "source": "data/graph/map.json"
+   }
+  },
+  "embedding_index": {
+   "chunks": {
+    "value": 67410,
+    "unit": "段",
+    "how": "用百炼 text-embedding-v4 重新编码的段落数",
+    "source": "data/index/emb_text-embedding-v4_1024.meta.json"
+   },
+   "tokens_per_char": {
+    "value": 0.57,
+    "unit": "",
+    "how": "随机 30 段原文真实调用的 token 数 / 字数，用来估算重建花费",
+    "source": "reports/embed_calibration.json"
+   },
+   "estimated_tokens": {
+    "value": 11955819,
+    "unit": "token",
+    "how": "全库 20,975,122 字 x 上面的比例",
+    "source": "tools/reindex.py 的估算输出"
+   },
+   "estimated_cost": {
+    "value": 5.98,
+    "unit": "元",
+    "how": "估算 token x 0.5 元/百万",
+    "source": "同上"
+   },
+   "note": "第一次重建在 20,020 段时进程被中断，断点续跑完成；meta 里的 tokens/seconds 只是第二段的"
+  },
+  "split": {
+   "value": {
+    "dev": 44,
+    "test": 44
+   },
+   "unit": "题",
+   "how": "88 题按子集分层（关系题再按废止/依据分）随机对半，seed=2026",
+   "source": "data/eval/split.json"
+  },
+  "tuned_gate": {
+   "value": {
+    "strong": 2.0,
+    "title": 0.5,
+    "weak": 0.25,
+    "pin": true
+   },
+   "unit": "",
+   "how": "在 dev 上网格搜索 90 组（图谱一路在 RRF 里的三档权重 + 是否置顶），目标 dev MRR@10",
+   "source": "reports/tuned_weights.json"
+  },
+  "retrieval_test": {
+   "bm25": {
+    "value": {
+     "hit@1": 0.6136,
+     "hit@3": 0.7273,
+     "hit@5": 0.7955,
+     "hit@10": 0.7955,
+     "mrr@10": 0.6814,
+     "n": 44
+    },
+    "unit": "",
+    "how": "BM25 关键词；文件级，44 道 test 题",
+    "source": "reports/eval_v2.json"
+   },
+   "vector_local": {
+    "value": {
+     "hit@1": 0.4091,
+     "hit@3": 0.5455,
+     "hit@5": 0.6136,
+     "hit@10": 0.6591,
+     "mrr@10": 0.4987,
+     "n": 44
+    },
+    "unit": "",
+    "how": "本机向量 bge-small-zh；文件级，44 道 test 题",
+    "source": "reports/eval_v2.json"
+   },
+   "vector_remote": {
+    "value": {
+     "hit@1": 0.5455,
+     "hit@3": 0.6364,
+     "hit@5": 0.7045,
+     "hit@10": 0.7273,
+     "mrr@10": 0.6053,
+     "n": 44
+    },
+    "unit": "",
+    "how": "百炼向量 text-embedding-v4；文件级，44 道 test 题",
+    "source": "reports/eval_v2.json"
+   },
+   "hybrid": {
+    "value": {
+     "hit@1": 0.5682,
+     "hit@3": 0.7045,
+     "hit@5": 0.7273,
+     "hit@10": 0.7273,
+     "mrr@10": 0.6345,
+     "n": 44
+    },
+    "unit": "",
+    "how": "关键词 + 向量；文件级，44 道 test 题",
+    "source": "reports/eval_v2.json"
+   },
+   "hybrid_graph_equal": {
+    "value": {
+     "hit@1": 0.6136,
+     "hit@3": 0.8182,
+     "hit@5": 0.8636,
+     "hit@10": 0.9545,
+     "mrr@10": 0.7236,
+     "n": 44
+    },
+    "unit": "",
+    "how": "关键词 + 向量 + 图谱（三路等权）；文件级，44 道 test 题",
+    "source": "reports/eval_v2.json"
+   },
+   "hybrid_graph": {
+    "value": {
+     "hit@1": 0.7955,
+     "hit@3": 1.0,
+     "hit@5": 1.0,
+     "hit@10": 1.0,
+     "mrr@10": 0.8864,
+     "n": 44
+    },
+    "unit": "",
+    "how": "关键词 + 向量 + 图谱（按 dev 调好的权重）；文件级，44 道 test 题",
+    "source": "reports/eval_v2.json"
+   },
+   "hybrid_graph_rerank": {
+    "value": {
+     "hit@1": 0.8182,
+     "hit@3": 0.9773,
+     "hit@5": 1.0,
+     "hit@10": 1.0,
+     "mrr@10": 0.892,
+     "n": 44
+    },
+    "unit": "",
+    "how": "关键词 + 向量 + 图谱 + 重排（qwen3-rerank）；文件级，44 道 test 题",
+    "source": "reports/eval_v2.json"
+   },
+   "hybrid_graph_rerank_nopin": {
+    "value": {
+     "hit@1": 0.7955,
+     "hit@3": 0.9773,
+     "hit@5": 1.0,
+     "hit@10": 1.0,
+     "mrr@10": 0.8807,
+     "n": 44
+    },
+    "unit": "",
+    "how": "再加重排，但不保留点名文件置顶（对照）；文件级，44 道 test 题",
+    "source": "reports/eval_v2.json"
+   },
+   "full": {
+    "value": {
+     "hit@1": 0.8182,
+     "hit@3": 0.9773,
+     "hit@5": 1.0,
+     "hit@10": 1.0,
+     "mrr@10": 0.892,
+     "n": 44
+    },
+    "unit": "",
+    "how": "完整流程：大模型改写问题 + 上一行（qwen4-max）；文件级，44 道 test 题",
+    "source": "reports/eval_v2.json"
+   }
+  },
+  "retrieval_dev": {
+   "bm25": {
+    "hit@1": 0.5,
+    "hit@3": 0.7273,
+    "hit@5": 0.75,
+    "hit@10": 0.75,
+    "mrr@10": 0.6193,
+    "n": 44
+   },
+   "vector_local": {
+    "hit@1": 0.4773,
+    "hit@3": 0.7045,
+    "hit@5": 0.7273,
+    "hit@10": 0.7273,
+    "mrr@10": 0.5814,
+    "n": 44
+   },
+   "vector_remote": {
+    "hit@1": 0.5455,
+    "hit@3": 0.6818,
+    "hit@5": 0.7273,
+    "hit@10": 0.7955,
+    "mrr@10": 0.6249,
+    "n": 44
+   },
+   "hybrid": {
+    "hit@1": 0.5227,
+    "hit@3": 0.7273,
+    "hit@5": 0.7727,
+    "hit@10": 0.7727,
+    "mrr@10": 0.6314,
+    "n": 44
+   },
+   "hybrid_graph_equal": {
+    "hit@1": 0.5455,
+    "hit@3": 0.7955,
+    "hit@5": 0.8409,
+    "hit@10": 0.9545,
+    "mrr@10": 0.687,
+    "n": 44
+   },
+   "hybrid_graph": {
+    "hit@1": 0.75,
+    "hit@3": 0.9773,
+    "hit@5": 1.0,
+    "hit@10": 1.0,
+    "mrr@10": 0.8693,
+    "n": 44
+   },
+   "hybrid_graph_rerank": {
+    "hit@1": 0.8409,
+    "hit@3": 1.0,
+    "hit@5": 1.0,
+    "hit@10": 1.0,
+    "mrr@10": 0.9091,
+    "n": 44
+   },
+   "hybrid_graph_rerank_nopin": {
+    "hit@1": 0.7955,
+    "hit@3": 1.0,
+    "hit@5": 1.0,
+    "hit@10": 1.0,
+    "mrr@10": 0.8864,
+    "n": 44
+   }
+  },
+  "retrieval_test_by_subset_hit1": {
+   "manual": {
+    "bm25": {
+     "hit@1": 0.9167,
+     "hit@3": 1.0,
+     "hit@5": 1.0,
+     "hit@10": 1.0,
+     "mrr@10": 0.9583,
+     "n": 24
+    },
+    "vector_local": {
+     "hit@1": 0.75,
+     "hit@3": 0.9167,
+     "hit@5": 0.9583,
+     "hit@10": 0.9583,
+     "mrr@10": 0.8438,
+     "n": 24
+    },
+    "vector_remote": {
+     "hit@1": 0.9167,
+     "hit@3": 1.0,
+     "hit@5": 1.0,
+     "hit@10": 1.0,
+     "mrr@10": 0.9583,
+     "n": 24
+    },
+    "hybrid": {
+     "hit@1": 0.9583,
+     "hit@3": 1.0,
+     "hit@5": 1.0,
+     "hit@10": 1.0,
+     "mrr@10": 0.9792,
+     "n": 24
+    },
+    "hybrid_graph_equal": {
+     "hit@1": 0.9583,
+     "hit@3": 1.0,
+     "hit@5": 1.0,
+     "hit@10": 1.0,
+     "mrr@10": 0.9792,
+     "n": 24
+    },
+    "hybrid_graph": {
+     "hit@1": 0.9583,
+     "hit@3": 1.0,
+     "hit@5": 1.0,
+     "hit@10": 1.0,
+     "mrr@10": 0.9792,
+     "n": 24
+    },
+    "hybrid_graph_rerank": {
+     "hit@1": 0.9583,
+     "hit@3": 1.0,
+     "hit@5": 1.0,
+     "hit@10": 1.0,
+     "mrr@10": 0.9792,
+     "n": 24
+    },
+    "hybrid_graph_rerank_nopin": {
+     "hit@1": 0.9583,
+     "hit@3": 1.0,
+     "hit@5": 1.0,
+     "hit@10": 1.0,
+     "mrr@10": 0.9792,
+     "n": 24
+    },
+    "full": {
+     "hit@1": 0.9583,
+     "hit@3": 1.0,
+     "hit@5": 1.0,
+     "hit@10": 1.0,
+     "mrr@10": 0.9792,
+     "n": 24
+    }
+   },
+   "wenhao": {
+    "bm25": {
+     "hit@1": 0.1,
+     "hit@3": 0.1,
+     "hit@5": 0.1,
+     "hit@10": 0.1,
+     "mrr@10": 0.1,
+     "n": 10
+    },
+    "vector_local": {
+     "hit@1": 0.0,
+     "hit@3": 0.0,
+     "hit@5": 0.0,
+     "hit@10": 0.0,
+     "mrr@10": 0.0,
+     "n": 10
+    },
+    "vector_remote": {
+     "hit@1": 0.0,
+     "hit@3": 0.0,
+     "hit@5": 0.0,
+     "hit@10": 0.0,
+     "mrr@10": 0.0,
+     "n": 10
+    },
+    "hybrid": {
+     "hit@1": 0.0,
+     "hit@3": 0.0,
+     "hit@5": 0.0,
+     "hit@10": 0.0,
+     "mrr@10": 0.0,
+     "n": 10
+    },
+    "hybrid_graph_equal": {
+     "hit@1": 0.1,
+     "hit@3": 0.3,
+     "hit@5": 0.4,
+     "hit@10": 0.8,
+     "mrr@10": 0.2421,
+     "n": 10
+    },
+    "hybrid_graph": {
+     "hit@1": 1.0,
+     "hit@3": 1.0,
+     "hit@5": 1.0,
+     "hit@10": 1.0,
+     "mrr@10": 1.0,
+     "n": 10
+    },
+    "hybrid_graph_rerank": {
+     "hit@1": 1.0,
+     "hit@3": 1.0,
+     "hit@5": 1.0,
+     "hit@10": 1.0,
+     "mrr@10": 1.0,
+     "n": 10
+    },
+    "hybrid_graph_rerank_nopin": {
+     "hit@1": 0.9,
+     "hit@3": 1.0,
+     "hit@5": 1.0,
+     "hit@10": 1.0,
+     "mrr@10": 0.95,
+     "n": 10
+    },
+    "full": {
+     "hit@1": 1.0,
+     "hit@3": 1.0,
+     "hit@5": 1.0,
+     "hit@10": 1.0,
+     "mrr@10": 1.0,
+     "n": 10
+    }
+   },
+   "relation": {
+    "bm25": {
+     "hit@1": 0.4,
+     "hit@3": 0.7,
+     "hit@5": 1.0,
+     "hit@10": 1.0,
+     "mrr@10": 0.5983,
+     "n": 10
+    },
+    "vector_local": {
+     "hit@1": 0.0,
+     "hit@3": 0.2,
+     "hit@5": 0.4,
+     "hit@10": 0.6,
+     "mrr@10": 0.1693,
+     "n": 10
+    },
+    "vector_remote": {
+     "hit@1": 0.2,
+     "hit@3": 0.4,
+     "hit@5": 0.7,
+     "hit@10": 0.8,
+     "mrr@10": 0.3633,
+     "n": 10
+    },
+    "hybrid": {
+     "hit@1": 0.2,
+     "hit@3": 0.7,
+     "hit@5": 0.8,
+     "hit@10": 0.8,
+     "mrr@10": 0.4417,
+     "n": 10
+    },
+    "hybrid_graph_equal": {
+     "hit@1": 0.3,
+     "hit@3": 0.9,
+     "hit@5": 1.0,
+     "hit@10": 1.0,
+     "mrr@10": 0.5917,
+     "n": 10
+    },
+    "hybrid_graph": {
+     "hit@1": 0.2,
+     "hit@3": 1.0,
+     "hit@5": 1.0,
+     "hit@10": 1.0,
+     "mrr@10": 0.55,
+     "n": 10
+    },
+    "hybrid_graph_rerank": {
+     "hit@1": 0.3,
+     "hit@3": 0.9,
+     "hit@5": 1.0,
+     "hit@10": 1.0,
+     "mrr@10": 0.575,
+     "n": 10
+    },
+    "hybrid_graph_rerank_nopin": {
+     "hit@1": 0.3,
+     "hit@3": 0.9,
+     "hit@5": 1.0,
+     "hit@10": 1.0,
+     "mrr@10": 0.575,
+     "n": 10
+    },
+    "full": {
+     "hit@1": 0.3,
+     "hit@3": 0.9,
+     "hit@5": 1.0,
+     "hit@10": 1.0,
+     "mrr@10": 0.575,
+     "n": 10
+    }
+   }
+  },
+  "rerank_pin_history": {
+   "value": {
+    "first_run_test_hit1": 0.6364,
+    "first_run_wenhao_hit1": 0.2,
+    "after_rule_test_hit1": 0.8182
+   },
+   "unit": "",
+   "how": "第一次跑重排时没保留“问题里点名的文件置顶”，文号题第一条命中从 100% 掉到 20%（dev、test 都如此）；加上规则并把文号写进交给重排的文字后重跑。规则是看到这个结果后加的",
+   "source": "reports/eval_v2.json（第一次的数字记在这里）"
+  },
+  "answers": {
+   "n": {
+    "value": 30,
+    "unit": "题",
+    "how": "test 里的 24 道手写题 + 随机 6 道其他题，跑完整问答",
+    "source": "reports/eval_v2.json"
+   },
+   "gold_in_sources": {
+    "value": 0.9667,
+    "unit": "",
+    "how": "交给大模型的 6 段资料里包含金标准文件的题占比",
+    "source": "reports/eval_v2.json"
+   },
+   "hint_in_llm_answer": {
+    "value": "9/11",
+    "unit": "",
+    "how": "有标准答案片段的题里，大模型回答包含该片段的",
+    "source": "reports/eval_v2.json"
+   },
+   "hint_in_extractive": {
+    "value": "8/11",
+    "unit": "",
+    "how": "同一批资料用直接摘句（不用大模型）包含该片段的",
+    "source": "reports/eval_v2.json"
+   },
+   "citation_supported": {
+    "value": 0.694,
+    "unit": "",
+    "how": "引用核对判定“有原文支撑”的句子 / 需要核对的句子（93/134；不含过渡短句和“资料里没有”的句子）",
+    "source": "reports/eval_v2.json"
+   },
+   "citation_flagged": {
+    "value": 7,
+    "unit": "句",
+    "how": "被标为找不到依据或没标出处的句子数",
+    "source": "reports/eval_v2.json"
+   },
+   "citation_partial": {
+    "value": 34,
+    "unit": "句",
+    "how": "只有部分依据的句子数",
+    "source": "reports/eval_v2.json"
+   },
+   "latency_ms": {
+    "value": {
+     "understand": {
+      "p50": 2664.0,
+      "p95": 3519.0,
+      "n": 30
+     },
+     "recall": {
+      "p50": 424.0,
+      "p95": 630.6,
+      "n": 30
+     },
+     "rerank": {
+      "p50": 465.0,
+      "p95": 537.9,
+      "n": 30
+     },
+     "validity": {
+      "p50": 0.0,
+      "p95": 8.6,
+      "n": 30
+     },
+     "generate": {
+      "p50": 4351.5,
+      "p95": 6168.6,
+      "n": 30
+     },
+     "verify": {
+      "p50": 3792.0,
+      "p95": 5195.6,
+      "n": 30
+     },
+     "total": {
+      "p50": 11979.0,
+      "p95": 16806.6,
+      "n": 30
+     },
+     "first_token": {
+      "p50": 1622.5,
+      "p95": 2172.2,
+      "n": 30
+     }
+    },
+    "unit": "ms",
+    "how": "30 题完整问答每一步的墙钟耗时 P50/P95（含百炼调用）",
+    "source": "reports/eval_v2.json"
+   }
+  },
+  "judge": {
+   "value": {
+    "n": 30,
+    "n_asked": 30,
+    "unparsable": 0,
+    "correctness": {
+     "correct": 23,
+     "partial": 5,
+     "wrong": 2
+    },
+    "citation": {
+     "all": 27,
+     "most": 3
+    }
+   },
+   "unit": "",
+   "how": "qwen4-max 拿问题、金标准题名、答案片段、回答和所引资料打分；和生成用的是同一个模型",
+   "source": "reports/eval_v2.json"
+  },
+  "judge_agreement": {
+   "value": {
+    "n": 18,
+    "exact_correctness": 16,
+    "rate_exact": 0.8889,
+    "manual_correct": 16,
+    "judge_correct_same_items": 14
+   },
+   "unit": "",
+   "how": "开发者本人对 18 道题逐条判断（判断时没看裁判结论），与裁判结论完全一致的比例",
+   "source": "data/eval/manual_judgement.json"
+  },
+  "validity": {
+   "n": {
+    "value": 20,
+    "unit": "题",
+    "how": "从 240 份有新版本 / 被废止 / 被修改的旧文件按题名造题，只留不做失效文件识别时排第一的正是旧文件的",
+    "source": "reports/validity_eval.json"
+   },
+   "answer_cites_current": {
+    "value": {
+     "without": 16,
+     "with": 20
+    },
+    "unit": "题",
+    "how": "答案的 [n] 指向现行文件（新版本 / 发出废止的文件 / 发出修改的文件）的题数",
+    "source": "reports/validity_eval.json"
+   },
+   "top_source_current": {
+    "value": {
+     "without": 6,
+     "with": 20
+    },
+    "unit": "题",
+    "how": "交给大模型的第一段资料不是已废止 / 有新版本的旧文件的题数",
+    "source": "reports/validity_eval.json"
+   },
+   "by_kind": {
+    "value": {
+     "superseded": {
+      "without": 8,
+      "with": 8,
+      "n": 8
+     },
+     "repealed": {
+      "without": 2,
+      "with": 6,
+      "n": 6
+     },
+     "amended": {
+      "without": 6,
+      "with": 6,
+      "n": 6
+     }
+    },
+    "unit": "",
+    "how": "按旧文件类型分：superseded 同名新版本，repealed 被废止，amended 被修改（数字是答案引用现行文件的题数）",
+    "source": "reports/validity_eval.json"
+   },
+   "mentions_status": {
+    "value": {
+     "without": 17,
+     "with": 16
+    },
+    "unit": "题",
+    "how": "答案里出现 废止/新版本/修改/修订/替代 等词的题数；两者差不多，很多旧文件原文自己就写着被修订过，这个指标区分度低",
+    "source": "reports/validity_eval.json"
+   }
+  },
+  "hnsw": {
+   "local_bge_small_zh": {
+    "n": 67410,
+    "dim": 512,
+    "build_s": 17.5,
+    "index_mb": 149.2,
+    "vectors_mb": 131.7,
+    "M": 32,
+    "efConstruction": 200,
+    "n_queries": 288,
+    "exact_ms": {
+     "p50": 3.423,
+     "p95": 4.138
+    },
+    "ef": {
+     "16": {
+      "recall@10": 0.9292,
+      "ms": {
+       "p50": 0.167,
+       "p95": 0.298
+      }
+     },
+     "64": {
+      "recall@10": 0.9875,
+      "ms": {
+       "p50": 0.405,
+       "p95": 0.551
+      }
+     },
+     "128": {
+      "recall@10": 0.9955,
+      "ms": {
+       "p50": 0.732,
+       "p95": 0.988
+      }
+     }
+    }
+   },
+   "bailian_text_embedding_v4": {
+    "n": 67410,
+    "dim": 1024,
+    "build_s": 28.1,
+    "index_mb": 280.8,
+    "vectors_mb": 263.3,
+    "M": 32,
+    "efConstruction": 200,
+    "n_queries": 288,
+    "exact_ms": {
+     "p50": 4.832,
+     "p95": 6.852
+    },
+    "ef": {
+     "16": {
+      "recall@10": 0.9799,
+      "ms": {
+       "p50": 0.256,
+       "p95": 0.364
+      }
+     },
+     "64": {
+      "recall@10": 0.9986,
+      "ms": {
+       "p50": 0.675,
+       "p95": 0.904
+      }
+     },
+     "128": {
+      "recall@10": 0.999,
+      "ms": {
+       "p50": 1.208,
+       "p95": 1.617
+      }
+     }
+    }
+   },
+   "end_to_end_test": {
+    "exact": {
+     "hit@1": 0.7955,
+     "hit@5": 1.0,
+     "n": 44
+    },
+    "hnsw_ef64": {
+     "hit@1": 0.7955,
+     "hit@5": 1.0,
+     "n": 44
+    }
+   },
+   "queries": "88 道评测题 + 200 个随机文件题名（seed=5）"
+  },
+  "json_mode_finding": {
+   "value": "百炼 qwen4-max 打开 response_format=json_object 时，问题理解 3 次里 3 次输出与提示词无关的 JSON 结构；关掉后按格式输出。v2 所有评测都是关掉之后重跑的",
+   "unit": "",
+   "how": "人工检查",
+   "source": "data/eval/v2_cache（旧结果移到了 scratch）"
+  }
+ }
+}
